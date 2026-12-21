@@ -22,7 +22,7 @@
     *{box-sizing:border-box}html{background:var(--bg);scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Noto Sans TC","PingFang TC",sans-serif;-webkit-font-smoothing:antialiased}
     button,input,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.48;cursor:not-allowed}.app{min-height:100dvh;max-width:760px;margin:0 auto;padding-bottom:calc(94px + var(--safe-bottom));}
     .topbar{position:sticky;top:0;z-index:20;padding:calc(12px + var(--safe-top)) 18px 12px;background:rgba(243,246,251,.88);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid rgba(226,233,243,.8)}
-    .toprow{display:flex;align-items:center;gap:12px}.appicon{width:43px;height:43px;border-radius:14px;object-fit:cover;box-shadow:0 4px 12px rgba(28,76,137,.15)}.brand{min-width:0;flex:1}.brand h1{font-size:18px;line-height:1.15;margin:0;font-weight:800;letter-spacing:.02em}.brand p{margin:4px 0 0;color:var(--muted);font-size:11px}.sync-pill{border:1px solid var(--border);border-radius:999px;padding:7px 10px;background:#fff;color:var(--muted);font-size:11px;white-space:nowrap;display:flex;align-items:center;gap:6px}.dot{width:7px;height:7px;border-radius:50%;background:#a6b1c1}.dot.ok{background:#1b9b70}.dot.warn{background:#d68a23}.dot.err{background:#d84b4b}
+    .toprow{display:flex;align-items:center;gap:12px}.appicon{width:43px;height:43px;border-radius:14px;object-fit:cover;box-shadow:0 4px 12px rgba(28,76,137,.15)}.brand{min-width:0;flex:1}.brand h1{font-size:18px;line-height:1.15;margin:0;font-weight:800;letter-spacing:.02em}.brand p{margin:4px 0 0;color:var(--muted);font-size:11px}
     main{padding:18px 16px 24px}.page{display:none;animation:fade .18s ease}.page.active{display:block}@keyframes fade{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}
     .eyebrow{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.08em;text-transform:uppercase}.page-title{font-size:25px;font-weight:850;letter-spacing:-.03em;margin:5px 0 4px}.page-sub{font-size:13px;color:var(--muted);margin:0 0 18px;line-height:1.5}
     .hero{position:relative;overflow:hidden;padding:22px;border-radius:28px;background:linear-gradient(135deg,#174f9f 0%,#1f68bd 54%,#4a91dc 100%);color:#fff;box-shadow:0 14px 28px rgba(23,87,173,.2)}.hero:after{content:"";position:absolute;width:220px;height:220px;right:-68px;top:-95px;border:1px solid rgba(255,255,255,.18);border-radius:50%;box-shadow:0 0 0 22px rgba(255,255,255,.045),0 0 0 48px rgba(255,255,255,.035)}.hero-label{font-size:12px;color:rgba(255,255,255,.75);font-weight:650}.hero-amount{font-size:clamp(34px,9vw,46px);font-weight:850;letter-spacing:-.04em;margin:8px 0 4px;font-variant-numeric:tabular-nums}.hero-note{font-size:11px;color:rgba(255,255,255,.72)}.hero-foot{display:flex;gap:18px;margin-top:21px;padding-top:16px;border-top:1px solid rgba(255,255,255,.2);position:relative;z-index:1}.hero-foot>div{flex:1;min-width:0}.hero-foot span{display:block;color:rgba(255,255,255,.68);font-size:10px;margin-bottom:5px}.hero-foot strong{font-size:16px;font-variant-numeric:tabular-nums}
@@ -52,7 +52,6 @@
     .appicon{width:52px;height:52px;border-radius:17px;box-shadow:0 6px 14px rgba(19,73,143,.22)}
     .brand h1{font-size:23px;font-weight:900;letter-spacing:.01em;color:#174f94}
     .brand p{font-size:13px;font-weight:650;color:#667b98}
-    .sync-pill{font-size:12px;font-weight:800;padding:9px 12px;box-shadow:0 3px 9px rgba(25,61,108,.08)}
     main{padding:20px 16px 30px}
     .eyebrow{font-size:12px;font-weight:850;color:#6280a7;letter-spacing:.1em}
     .page-title{font-size:31px;font-weight:950;color:#173d70;letter-spacing:-.035em;margin:5px 0 6px}
@@ -91,12 +90,38 @@
     .badge{font-size:12px;padding:6px 10px;font-weight:850}
     .year-control{margin:14px 0 17px}
     .select,.input{font-size:17px;padding:14px 15px;border:1px solid #cddbef;border-radius:16px;box-shadow:0 4px 10px rgba(30,67,118,.06);font-weight:750}
+    .year-wheel{display:flex;align-items:center;justify-content:center;gap:16px;width:100%;padding:10px 14px;border:1px solid #d7e4f4;border-radius:20px;background:linear-gradient(145deg,#fff,#edf5ff);box-shadow:0 5px 0 rgba(33,75,130,.07),0 9px 16px rgba(35,68,112,.08);touch-action:pan-y;user-select:none}
+    .year-wheel-track{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:145px;height:112px;overflow:hidden;position:relative}
+    .year-wheel-item{height:30px;line-height:30px;font-size:15px;font-weight:750;color:#9aa9bd;opacity:.7;white-space:nowrap}
+    .year-wheel-item.current{height:42px;line-height:42px;font-size:25px;font-weight:950;color:#174f96;opacity:1}
+    .year-wheel-arrows{display:flex;flex-direction:column;gap:8px}
+    .year-wheel-arrow{width:42px;height:39px;border:1px solid #cbdcf1;border-radius:13px;background:linear-gradient(145deg,#fff,#e4efff);color:#1757ad;font-size:21px;font-weight:900;box-shadow:0 3px 0 #c8d9ef}
+    .year-wheel-arrow:active{transform:translateY(2px);box-shadow:0 1px 0 #c8d9ef}
     .month-grid{gap:10px}
     .month-tile{min-height:105px;padding:14px 12px;border:1px solid #d7e4f4;border-radius:19px;background:linear-gradient(155deg,#fff,#f1f7ff);box-shadow:0 5px 0 rgba(33,75,130,.07),0 9px 15px rgba(35,68,112,.08);transition:transform .12s,box-shadow .12s}
     .month-tile:nth-child(4n+2){background:linear-gradient(155deg,#fff,#fff5e6)}
     .month-tile:nth-child(4n+3){background:linear-gradient(155deg,#fff,#eaf9f3)}
     .month-tile:nth-child(4n){background:linear-gradient(155deg,#fff,#f3edff)}
+    .month-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+    .month-tile{min-height:62px;padding:9px 4px;display:flex;align-items:center;justify-content:center;text-align:center}
+    .month-tile .mnum{font-size:18px;font-weight:950}
+    .month-tile.selected{border:2px solid #1559aa;background:linear-gradient(145deg,#e5f1ff,#cfe4ff)!important;box-shadow:0 4px 0 rgba(21,89,170,.13),0 8px 13px rgba(21,89,170,.12)}
     .month-tile:active{transform:translateY(3px) scale(.985);box-shadow:0 2px 0 rgba(33,75,130,.06)}
+    .install-home{margin:8px 0 13px}
+    .install-home[hidden],#yearFolderWarning[hidden]{display:none!important}
+    #yearFolderWarning{margin:8px 0 12px}
+    .review-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 12px}
+    .review-filter{border:1px solid #d5e1f0;border-radius:999px;padding:9px 12px;background:linear-gradient(145deg,#fff,#f0f5fc);color:#35577f;font-size:13px;font-weight:850;box-shadow:0 3px 0 rgba(36,73,121,.06)}
+    .review-filter.active{background:linear-gradient(135deg,#1759a7,#3789d8);border-color:#1759a7;color:#fff;box-shadow:0 4px 0 #104681}
+    .review-list{display:flex;flex-direction:column;gap:9px;max-height:560px;overflow:auto;padding:2px 3px 5px 1px}
+    .review-item{border:1px solid #dce6f4;border-radius:16px;padding:12px;background:linear-gradient(155deg,#fff,#f7faff);box-shadow:0 3px 0 rgba(33,75,130,.045)}
+    .review-item-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+    .review-item-title{font-size:14px;font-weight:900;color:#1e426f;line-height:1.45}
+    .review-item .review-file{font-size:12px;color:#73839b;overflow-wrap:anywhere;margin-top:4px}
+    .review-item .review-warnings{font-size:12px;line-height:1.5;color:#93621a;margin-top:7px}
+    .review-item .doc-actions{margin-top:9px}
+    .review-item .btn{font-size:13px;padding:9px 12px}
+    @media(max-width:380px){.month-grid{gap:7px}.month-tile{min-height:58px;padding:8px 3px}.month-tile .mnum{font-size:17px}}
     .month-tile .mnum{font-size:20px;font-weight:950;color:#214c80}
     .month-tile .mamount{font-size:13px;font-weight:900;color:#1767b8;margin-top:7px}
     .month-tile .mstatus{font-size:12px;font-weight:700;color:#71819a;margin-top:4px}
@@ -142,6 +167,12 @@
     .progress>i{background:linear-gradient(90deg,#1d65bd,#4caff2)}
     @media(min-width:680px){main{padding:25px 25px 34px}.month-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.hero{padding:30px}.page-title{font-size:34px}.setting-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media(max-width:380px){.page-title{font-size:28px}.month-grid{gap:8px}.month-tile{padding:12px 9px;min-height:98px}.month-tile .mnum{font-size:18px}.month-tile .mamount{font-size:12px}.metric .value{font-size:23px}}
+    /* 月份按鈕固定為 4 欄 × 3 列，只呈現月份文字。 */
+    .month-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important}
+    .month-tile{min-height:60px!important;padding:8px 4px!important;display:flex;align-items:center;justify-content:center;text-align:center}
+    .month-tile .mnum{font-size:18px!important}
+    .month-tile .mamount,.month-tile .mstatus{display:none!important}
+    @media(max-width:380px){.month-grid{gap:6px!important}.month-tile{min-height:54px!important;padding:6px 2px!important}.month-tile .mnum{font-size:16px!important}}
   </style>
 </head>
 <body>
@@ -150,38 +181,27 @@
     <div class="toprow">
       <img class="appicon" src="ico.png" alt="宏和薪津表圖示" onerror="this.style.display='none'">
       <div class="brand"><h1>宏和薪津表</h1><p>每月薪津・年度所得・輪班收入</p></div>
-      <div class="sync-pill" id="syncPill"><i class="dot" id="syncDot"></i><span id="syncText">本機資料</span></div>
     </div>
   </header>
   <main>
     <section class="page active" id="page-overview">
-      <div class="eyebrow">PAYROLL OVERVIEW</div><div class="page-title">薪津總覽</div><p class="page-sub" id="overviewSub">依年度及月份查詢薪津資料</p>
-      <div class="year-control"><select class="select" id="overviewYearSelect" aria-label="選擇薪津年度"></select></div>
+      <div class="page-title">薪津總覽</div><p class="page-sub" id="overviewSub">依年度及月份查詢薪津資料</p>
+      <div class="year-control"><div class="year-wheel" id="overviewYearWheel" data-year-picker="overview" aria-label="選擇薪津年度"></div></div>
+      <div class="notice warn" id="yearFolderWarning" hidden></div>
+      <div class="install-home" id="installHomeCard"><button class="btn secondary full" id="installAppBtn">安裝／加入主畫面</button></div>
       <div id="overviewContent"></div>
-      <div class="footer-note">資料自民國 96 年 12 月起；月份查詢直接使用本機 JSON。</div>
     </section>
     <section class="page" id="page-stats">
-      <div class="eyebrow">YEARLY INCOME & SHIFT</div><div class="page-title">年度統計</div><p class="page-sub">應稅、免稅、實領薪資與輪班收入集中分析。</p>
-      <div class="year-control"><select class="select" id="statsYearSelect" aria-label="選擇統計年度"></select></div>
+      <div class="page-title">年度統計</div><p class="page-sub">應稅、免稅、實領薪資與輪班收入集中分析。</p>
+      <div class="year-control"><div class="year-wheel" id="statsYearWheel" data-year-picker="stats" aria-label="選擇統計年度"></div></div>
       <div id="statsContent"></div>
     </section>
     <section class="page" id="page-settings">
-      <div class="eyebrow">APP SETTINGS</div><div class="page-title">設定</div><p class="page-sub">GAS 連線、PDF 同步、備份與還原。</p>
-      <div class="card">
-        <h2 class="card-title">安裝到主畫面</h2><p class="card-sub">可將薪津表加入手機或電腦主畫面，以獨立 App 視窗開啟。</p><button class="btn secondary full" id="installAppBtn">安裝／加入主畫面說明</button>
-      </div>
-      <div class="card">
-        <h2 class="card-title">GAS 雲端連線</h2><p class="card-sub">已固定連接你部署的 GAS 網頁應用程式。開啟程式時會自動連線，無需輸入或登入。</p>
-        <div class="rowline"><span class="name">連線方式</span><span class="amount">自動連線</span></div>
-        <div class="rowline"><span class="name">前端設定</span><span class="amount">無需輸入</span></div>
-        <div class="rowline"><span class="name">GAS 版本</span><span class="amount" id="gasVersionText">尚未連線</span></div>
-        <button class="btn secondary full" id="testConnectionBtn">重新測試連線</button>
-        <div id="connectionStatus" class="notice" style="margin-bottom:0">程式啟動時會自動連接 GAS。</div>
-      </div>
+      <div class="page-title">設定</div><p class="page-sub">PDF 同步、備份與還原。</p>
       <div class="card">
         <div class="section-head" style="margin:0 0 8px"><h2>PDF 雲端同步</h2><span class="badge blue">自動解析新檔</span></div>
-        <p class="card-sub">每月 10 日起，開啟程式時掃描所有年度資料夾。只處理尚未解析過的 Drive fileId；舊 PDF 不重新讀取。</p>
-        <div class="grid2"><div class="metric"><div class="label">已保存 PDF 紀錄</div><div class="value" id="docCountMetric">0</div></div><div class="metric"><div class="label">解析待核對</div><div class="value" id="reviewCountMetric">0</div></div></div>
+        <p class="card-sub">每月 10 日起，開啟程式時掃描所有年度資料夾。只處理尚未解析過的檔案；舊 PDF 不重新讀取。</p>
+        <div class="grid2"><div class="metric"><div class="label">已保存 PDF 紀錄</div><div class="value" id="docCountMetric">0</div></div><div class="metric"><div class="label">待核對／失敗</div><div class="value" id="reviewCountMetric">0</div></div></div>
         <div class="progress" id="syncProgressWrap" style="display:none"><i id="syncProgressBar"></i></div>
         <div class="small" id="syncProgressText" style="margin:7px 0 11px">尚未執行同步</div>
         <div id="annualFolderStatus" class="notice" style="margin-bottom:12px">等待取得 96 年至目前年度的資料夾清單。</div>
@@ -189,26 +209,27 @@
         <div class="notice" style="margin-bottom:0">新增 PDF 會自動解析；解析結果先存本機，再自動備份到雲端。若雲端備份失敗，會保留待同步狀態。</div>
       </div>
       <div class="card">
+        <h2 class="card-title">PDF 核對與處理</h2>
+        <p class="card-sub">各份薪津表的處理狀態集中在這裡；可查看原始檔，解析失敗的項目可重新處理。</p>
+        <div id="pdfReviewTabs" class="review-tabs"></div>
+        <div id="pdfReviewList" class="review-list"><div class="empty">正在讀取薪津表紀錄。</div></div>
+      </div>
+      <div class="card">
         <h2 class="card-title">備份與還原</h2><p class="card-sub">所有年度及月份集中在同一份「中油薪津表資料.json」。</p>
         <div class="setting-grid">
-          <button class="backup-btn" id="cloudBackupBtn"><span class="bicon">☁↑</span><strong>雲端備份</strong><span>將本機資料備份到 Google Drive</span></button>
-          <button class="backup-btn" id="cloudRestoreBtn"><span class="bicon">☁↓</span><strong>雲端還原</strong><span>從 Google Drive 取得最新資料</span></button>
+          <button class="backup-btn" id="cloudBackupBtn"><span class="bicon">☁↑</span><strong>雲端備份</strong><span>將本機資料備份至雲端</span></button>
+          <button class="backup-btn" id="cloudRestoreBtn"><span class="bicon">☁↓</span><strong>雲端還原</strong><span>從雲端取得最新資料</span></button>
           <button class="backup-btn local" id="localBackupBtn"><span class="bicon">↓</span><strong>本機備份</strong><span>匯出完整 JSON 備份檔</span></button>
           <button class="backup-btn local" id="localRestoreBtn"><span class="bicon">↑</span><strong>本機還原</strong><span>選擇 JSON 備份檔匯入</span></button>
         </div>
         <input id="restoreFileInput" type="file" accept="application/json,.json" hidden>
-        <div class="notice" id="backupStatus" style="margin-bottom:0">雲端與本機同步狀態尚未確認。</div>
       </div>
       <div class="card">
-        <h2 class="card-title">資料來源與時間</h2>
-        <div class="rowline"><span class="name">PDF 資料夾 ID</span><span class="amount" style="font-size:10px">1CyJB9…VMKixo</span></div>
-        <div class="rowline"><span class="name">JSON 備份資料夾 ID</span><span class="amount" style="font-size:10px">1V3Jn…ESUw</span></div>
-        <div class="rowline"><span class="name">資料起始年月</span><span class="amount">民國 96 年 12 月</span></div>
-        <div class="rowline"><span class="name">固定時區</span><span class="amount">Asia/Taipei（UTC+8）</span></div>
-        <div class="rowline"><span class="name">雲端版本</span><span class="amount" id="cloudRevisionText">尚未確認</span></div>
-        <div class="rowline"><span class="name">最後雲端同步</span><span class="amount" id="lastSyncText">尚無紀錄</span></div>
+        <h2 class="card-title">同步狀態</h2>
+        <div class="notice" id="backupStatus" style="margin-bottom:10px">雲端與本機同步狀態尚未確認。</div>
+        <div class="rowline"><span class="name">最後同步時間</span><span class="amount" id="lastSyncText">尚無紀錄</span></div>
       </div>
-      <div class="footer-note">前端版本 1.2.0 ・ 宏和薪津表 ・ 本機 IndexedDB ・ 台灣時間</div>
+      <div class="footer-note">前端版本 1.4.0 ・ 宏和薪津表</div>
     </section>
     <section class="page" id="page-detail">
       <div class="detail-head"><button class="backbtn" id="detailBackBtn" aria-label="返回薪津總覽">‹</button><div><h2 id="detailTitle">月份明細</h2><div class="small" id="detailSub"></div></div></div>
@@ -232,8 +253,8 @@
   const APP_NAME = '宏和薪津表';
   const TIME_ZONE = 'Asia/Taipei';
   const state = {
-    page:'overview', master:null, localMeta:{dirty:false,localVersion:0,syncedLocalVersion:0,cloudRevision:0,lastCloudSyncAtTaipei:null,lastScanAtTaipei:null}, yearFolders:[],
-    settings:{apiUrl:API_DEFAULT}, online:false, syncing:false, selectedYear:null, selectedMonth:null,
+    page:'overview', pageStack:['overview'], master:null, localMeta:{dirty:false,localVersion:0,syncedLocalVersion:0,cloudRevision:0,lastCloudSyncAtTaipei:null,lastScanAtTaipei:null}, yearFolders:[],
+    settings:{apiUrl:API_DEFAULT}, online:false, syncing:false, selectedYear:null, selectedMonth:null, pdfReviewFilter:'attention',
     lastPing:null, toastTimer:null, modalResolve:null, installPrompt:null, yearFolderStatus:null, yearFolderError:'', folderScanStats:[], folderScanErrors:[]
   };
   const $ = id => document.getElementById(id);
@@ -259,9 +280,6 @@
   const toast = message => {
     const el=$('toast'); el.textContent=message; el.classList.add('show');
     clearTimeout(state.toastTimer); state.toastTimer=setTimeout(()=>el.classList.remove('show'),2900);
-  };
-  const setSyncPill = (kind,text) => {
-    $('syncDot').className='dot '+(kind||''); $('syncText').textContent=text;
   };
   const setNotice = (id, text, kind='') => { const el=$(id); if(!el)return; el.className='notice'+(kind?' '+kind:''); el.textContent=text; };
   const showModal = (title,text,confirmText='確定') => new Promise(resolve=>{
@@ -361,15 +379,17 @@
   }
 
   async function scanAndImportNewPdfs(force=false){
-    if(state.syncing)return;state.syncing=true;setSyncPill('warn','同步中');$('syncNowBtn').disabled=true;$('syncProgressWrap').style.display='block';
+    if(state.syncing)return;state.syncing=true;$('syncNowBtn').disabled=true;$('syncProgressWrap').style.display='block';
     const progress=(text,pct)=>{$('syncProgressText').textContent=text;$('syncProgressBar').style.width=Math.max(0,Math.min(100,pct))+'%';};
     try{
       progress('正在檢查雲端資料夾及本機／雲端版本…',5);
       const scanEnvelope=await api('scanNewPdfs',force?{force:true}:{});const scan=scanEnvelope.result||{};if(scan.yearFolderStatus){state.yearFolderStatus=scan.yearFolderStatus;state.yearFolderError='';}state.folderScanStats=scan.folderStats||state.folderScanStats;state.folderScanErrors=scan.folderErrors||[];state.localMeta.lastScanAtTaipei=scan.scannedAtTaipei||scan.serverTimeTaipei||scanEnvelope.timestampTaipei;await dbSet('localMeta',state.localMeta);updateAnnualFolderStatus();
-      if(scan.skippedBySchedule){progress(scan.reason||'尚未到自動檢查日期。',100);if(state.online)setSyncPill('ok','雲端連線');toast('今天尚未到每月 10 日自動檢查日期。');return;}
-      const duplicates=scan.duplicateGroups||[];const files=scan.newFiles||[];if(scan.folderErrors?.length){setNotice('backupStatus','部分年度資料夾讀取失敗，其餘年度仍繼續處理；請查看設定中的年度資料夾狀態。','warn');}
+      if(scan.skippedBySchedule){progress(scan.reason||'尚未到自動檢查日期。',100);toast('今天尚未到每月 10 日自動檢查日期。');return;}
+      const incomplete=scan.scanComplete===false||scan.yearFolderStatus?.complete===false||(scan.folderErrors||[]).length>0;
+      if(incomplete){const detail=(scan.folderErrors||[]).map(x=>x.folderName+'：'+x.error).join('；');const missing=(scan.yearFolderStatus?.missingYears||[]).map(y=>y+'年').join('、');setNotice('backupStatus','年度資料夾尚未完整讀取，為避免漏掉薪津紀錄，本次先暫停匯入新檔。'+(missing?'缺少年度：'+missing+'。':'')+(detail?'讀取錯誤：'+detail:'請先確認設定頁列出的年度資料夾。'),'warn');progress('年度資料夾未完整，已暫停解析新檔。',100);toast('年度資料夾尚未完整，請先到設定頁檢查。');return;}
+      const duplicates=scan.duplicateGroups||[];const files=scan.newFiles||[];
       if(duplicates.length){const names=duplicates.flatMap(g=>(g.files||[]).map(f=>f.fileName)).join('、');setNotice('backupStatus','發現同月份、同類型有多份不同 PDF，為避免重複計薪已暫停該組解析。請檢查：'+names,'warn');}
-      if(!files.length){progress(duplicates.length?'沒有可解析的新 PDF，另有重複檔案待確認。':'檢查完成，沒有新增 PDF。',100);if(state.online)setSyncPill('ok','雲端連線');toast('PDF 檢查完成，沒有新增檔案。');return;}
+      if(!files.length){progress(duplicates.length?'沒有可解析的新 PDF，另有重複檔案待確認。':'檢查完成，沒有新增 PDF。',100);toast('PDF 檢查完成，沒有新增檔案。');return;}
       progress(`找到 ${files.length} 份新 PDF，準備逐批解析…`,10);
       for(let start=0;start<files.length;start+=2){
         const batch=files.slice(start,start+2);progress(`正在解析第 ${start+1}～${start+batch.length} 份／共 ${files.length} 份…`,10+Math.round(start/files.length*65));
@@ -378,24 +398,31 @@
           try{await saveCloudBackup('auto_new_pdf_import');}catch(backupError){state.localMeta.dirty=true;await dbSet('localMeta',state.localMeta);throw new Error('PDF 已保存本機，但雲端自動備份失敗，已保留待同步：'+backupError.message);}
         }
       }
-      progress(`完成。本次處理 ${files.length} 份新 PDF。`,100);if(!state.localMeta.dirty)setSyncPill('ok','已同步');toast(`新 PDF 解析完成：${files.length} 份。`);renderAll();
-    }catch(err){progress('同步遇到問題：'+err.message,100);setSyncPill('err','同步異常');setNotice('backupStatus','同步未完全成功：'+err.message,'error');toast('同步失敗，資料仍保留在本機。');console.error(err);}
+      progress(`完成。本次處理 ${files.length} 份新 PDF。`,100);toast(`新 PDF 解析完成：${files.length} 份。`);renderAll();
+    }catch(err){progress('同步遇到問題：'+err.message,100);setNotice('backupStatus','同步未完全成功：'+err.message,'error');toast('同步失敗，資料仍保留在本機。');console.error(err);}
     finally{state.syncing=false;$('syncNowBtn').disabled=false;renderAll();}
   }
   async function startupSync(){
     try{
-      const ping=await api('ping',{});state.lastPing=ping.result;state.online=true;$('gasVersionText').textContent='v'+(ping.result.version||'—');
+      const ping=await api('ping',{});state.lastPing=ping.result;state.online=true;
       try{const yrs=await api('listYears',{});state.yearFolders=yrs.result?.years||[];state.yearFolderStatus=yrs.result||null;state.yearFolderError='';}catch(yearError){state.yearFolderError=yearError.message||String(yearError);setNotice('annualFolderStatus','年度資料夾清單讀取失敗：'+state.yearFolderError,'error');}
-      setNotice('connectionStatus',`GAS 已連線。版本 ${esc(ping.result.version)}；台灣時間 ${esc(ping.result.serverTimeTaipei)}。`,'success');
-      progressSettingsMeta();setSyncPill('ok','雲端連線');
+      progressSettingsMeta();
       const syncMessage=await autoCloudSync();setNotice('backupStatus',syncMessage,'success');
       renderAll();await scanAndImportNewPdfs(false);
-    }catch(err){state.online=false;setSyncPill('err','連線異常');setNotice('connectionStatus',err.message,'error');setNotice('backupStatus','目前無法確認雲端最新版本；本機資料不會被清除。網路恢復後可重新測試或同步。','warn');console.error(err);}
+    }catch(err){state.online=false;setNotice('backupStatus','目前無法確認雲端最新版本；本機資料不會被清除。網路恢復後會重新同步。','warn');console.error(err);}
   }
   function progressSettingsMeta(){const m=state.master?.statistics||{};$('docCountMetric').textContent=fmt(m.documentCount||0);$('reviewCountMetric').textContent=fmt((m.needsReviewCount||0)+(m.failedCount||0));}
 
-  function yearsAvailable(){const years=new Set();(state.master?.annualSummary||[]).forEach(x=>years.add(Number(x.yearRoc)));(state.master?.documents||[]).forEach(x=>years.add(Number(x.yearRoc)));(state.yearFolders||[]).forEach(x=>years.add(Number(x.yearRoc)));const now=taipeiParts();if(!years.size)years.add(now.year-1911);return [...years].filter(x=>x>=96).sort((a,b)=>b-a);}
-  function ensureYearSelect(elId,preferred){const el=$(elId);const years=yearsAvailable();if(!years.length)years.push(taipeiParts().year-1911);const current=Number(el.value||preferred||state.selectedYear||years[0]);el.innerHTML=years.map(y=>`<option value="${y}" ${y===current?'selected':''}>民國 ${y} 年</option>`).join('');if(!years.includes(current))el.value=String(years[0]);return Number(el.value);}
+  function yearsAvailable(){const years=new Set();(state.master?.annualSummary||[]).forEach(x=>years.add(Number(x.yearRoc)));(state.master?.documents||[]).forEach(x=>years.add(Number(x.yearRoc)));(state.yearFolders||[]).forEach(x=>years.add(Number(x.yearRoc)));const now=taipeiParts();if(state.yearFolderError){for(let y=96;y<=now.year-1911;y++)years.add(y);}if(!years.size)years.add(now.year-1911);return [...years].filter(x=>x>=96).sort((a,b)=>b-a);}
+  function renderYearWheel(id,preferred){
+    const el=$(id);if(!el)return;const years=yearsAvailable();if(!years.length)years.push(taipeiParts().year-1911);
+    const current=years.includes(Number(preferred))?Number(preferred):years[0];const index=years.indexOf(current);
+    const newer=years[index-1],older=years[index+1];
+    const item=(y,cls='')=>`<div class="year-wheel-item ${cls}">${y?`民國 ${y} 年`:''}</div>`;
+    el.innerHTML=`<div class="year-wheel-track" data-wheel-track="${id}">${item(newer)}${item(current,'current')}${item(older)}</div><div class="year-wheel-arrows"><button type="button" class="year-wheel-arrow" data-year-step="1" data-wheel="${id}" aria-label="較新年份" ${!newer?'disabled':''}>⌃</button><button type="button" class="year-wheel-arrow" data-year-step="-1" data-wheel="${id}" aria-label="較舊年份" ${!older?'disabled':''}>⌄</button></div>`;
+    el.dataset.currentYear=String(current);
+  }
+  function changeYearWheel(id,step){const el=$(id);if(!el)return;const years=yearsAvailable();const current=Number(el.dataset.currentYear||state.selectedYear||years[0]);const index=years.indexOf(current);const next=years[index-step];if(!next)return;state.selectedYear=next;state.selectedMonth=null;renderYearWheel(id,next);if(id==='overviewYearWheel')renderOverview();else renderStats();}
   function getMonthSummary(y,m){return (state.master?.monthlySummary||[]).find(x=>Number(x.yearRoc)===Number(y)&&Number(x.month)===Number(m))||null;}
   function getYearSummary(y){return (state.master?.annualSummary||[]).find(x=>Number(x.yearRoc)===Number(y))||null;}
   function getMonthDocs(y,m){return (state.master?.documents||[]).filter(d=>Number(d.yearRoc)===Number(y)&&Number(d.month)===Number(m)).sort((a,b)=>String(a.documentType).localeCompare(String(b.documentType)));}
@@ -406,29 +433,27 @@
     const latest=docs.slice().sort((a,b)=>(b.yearRoc-a.yearRoc)||(b.month-a.month))[0]||null;
     const years=yearsAvailable();
     const preferred=state.selectedYear||latest?.yearRoc||years[0]||taipeiParts().year-1911;
-    const y=ensureYearSelect('overviewYearSelect',preferred);state.selectedYear=y;
+    const y=preferred;state.selectedYear=y;renderYearWheel('overviewYearWheel',y);
     const rows=docs.filter(x=>Number(x.yearRoc)===y).sort((a,b)=>a.month-b.month);
     if(state.selectedMonth==null){
       state.selectedMonth=rows.length?rows[rows.length-1].month:(y===taipeiParts().year-1911?taipeiParts().month:(y===96?12:12));
     }
     const selected=getMonthSummary(y,state.selectedMonth);
     const monthTiles=Array.from({length:12},(_,i)=>i+1).map(m=>{
-      const d=getMonthSummary(y,m);const notApplicable=y===96&&m<12;
-      const status=notApplicable?'起始前':d?(d.status==='parsed'?'解析完成':d.status==='needs_review'?'待核對':'解析失敗'):'尚未匯入';
-      return `<button class="month-tile ${d?'hasdata':'empty'}" data-open-month="${y}|${m}" ${notApplicable?'disabled':''}><div class="mnum">${m} 月</div><div class="mamount">${d?money(d.netPay):notApplicable?'—':'尚無資料'}</div><div class="mstatus">${notApplicable?status:d?`${d.documentCount} 份 PDF・${status}`:status}</div></button>`;
+      const notApplicable=y===96&&m<12;
+      return `<button class="month-tile ${m===state.selectedMonth?'selected':''}" data-open-month="${y}|${m}" aria-label="民國 ${y} 年 ${m} 月" ${notApplicable?'disabled':''}><div class="mnum">${m} 月</div></button>`;
     }).join('');
     const chosenDocs=selected?getMonthDocs(y,state.selectedMonth):[];
-    const review=selected&&selected.status!=='parsed';
-    const summaryBlock=selected?`<div class="hero"><div class="hero-label">${esc(yearMonthLabel(y,state.selectedMonth))}・當月實領薪津</div><div class="hero-amount">${money(selected.netPay)}</div><div class="hero-note">${chosenDocs.length} 份薪津 PDF ・ ${review?'部分資料需要核對':'資料解析完成'}</div><div class="hero-foot"><div><span>應發小計</span><strong>${money(selected.grossSubtotal)}</strong></div><div><span>代扣款</span><strong>${money(selected.deductionSubtotal)}</strong></div></div></div>
-      <div class="section-head"><h2>當月所得摘要</h2><button class="text-link" data-go="stats">查看年度統計 ›</button></div><div class="grid2">${metric('應稅所得',selected.taxableSubtotal,'blue')}${metric('免稅所得',selected.untaxedIncome,'green')}${metric('輪班收入',selected.shiftIncome,'gold')}${metric('非輪班收入',selected.nonShiftIncome,'purple')}</div>
-      <div class="section-head"><h2>薪津表來源</h2><button class="text-link" data-open-month="${y}|${state.selectedMonth}">查看完整明細 ›</button></div><div class="card">${chosenDocs.map(d=>`<div class="rowline"><div><div class="name">${d.documentType==='01'?'01 主要薪津表':'02 額外獎金表'}</div><div class="small">${esc(d.source?.fileName||'')}</div></div><div style="text-align:right">${statusBadge(d.status)}<div class="amount" style="margin-top:5px">${money(d.fields?.netPay)}</div></div></div>`).join('')||'<div class="small">這個月份尚未匯入薪津 PDF。</div>'}</div>`:
+    const summaryBlock=selected?`<div class="hero"><div class="hero-label">${esc(yearMonthLabel(y,state.selectedMonth))}・當月實領薪津</div><div class="hero-amount">${money(selected.netPay)}</div><div class="hero-note">${chosenDocs.length} 份薪津表合併計算</div><div class="hero-foot"><div><span>應發小計</span><strong>${money(selected.grossSubtotal)}</strong></div><div><span>代扣款</span><strong>${money(selected.deductionSubtotal)}</strong></div></div></div>
+      <div class="section-head"><h2>當月所得摘要</h2><button class="text-link" data-go="stats">查看年度統計 ›</button></div><div class="grid2">${metric('應稅所得',selected.taxableSubtotal,'blue')}${metric('免稅所得',selected.untaxedIncome,'green')}${metric('輪班收入',selected.shiftIncome,'gold')}${metric('非輪班收入',selected.nonShiftIncome,'purple')}</div>`
+:
       `<div class="hero"><div class="hero-label">${esc(yearMonthLabel(y,state.selectedMonth))}・當月實領薪津</div><div class="hero-amount">尚無資料</div><div class="hero-note">選擇下方月份查看已匯入的薪津紀錄；新增 PDF 會自動解析。</div></div><div class="empty" style="margin-top:14px"><div class="symbol">📂</div>這個月份尚無薪津紀錄。<br>請確認年度 PDF 已同步。</div>`;
     $('overviewSub').textContent=`民國 ${y} 年・選擇月份即可查看薪津明細`;
     $('overviewContent').innerHTML=`<div class="section-head" style="margin-top:3px"><h2>選擇月份</h2><span class="badge blue">${rows.length} 個月份有資料</span></div><div class="month-grid" id="overviewMonthGrid">${monthTiles}</div><div class="section-head"><h2>月份薪津摘要</h2><span class="badge">${state.selectedMonth} 月</span></div>${summaryBlock}`;
   }
   function renderBarRows(rows,prop,kind=''){const max=Math.max(1,...rows.map(r=>Number(r[prop]||0)));return `<div class="barlist">${rows.map(r=>`<div class="barrow"><span>${r.month} 月</span><div class="bartrack"><div class="barfill ${kind==='exempt'?'exempt':''}" style="width:${Math.max(0,Number(r[prop]||0))/max*100}%"></div></div><span class="barval">${isNum(r[prop])?fmt(r[prop]):'—'}</span></div>`).join('')}</div>`;}
   function renderStats(){
-    const y=ensureYearSelect('statsYearSelect',state.selectedYear);const year=getYearSummary(y)||{};const rows=(state.master?.monthlySummary||[]).filter(x=>Number(x.yearRoc)===y).sort((a,b)=>a.month-b.month);
+    const y=state.selectedYear||yearsAvailable()[0];renderYearWheel('statsYearWheel',y);const year=getYearSummary(y)||{};const rows=(state.master?.monthlySummary||[]).filter(x=>Number(x.yearRoc)===y).sort((a,b)=>a.month-b.month);
     if(!rows.length){$('statsContent').innerHTML='<div class="empty">這個年度尚無薪津資料。完成年度 PDF 同步後，應稅、免稅及輪班分析會顯示在這裡。</div>';return;}
     const taxRows=rows.filter(r=>isNum(r.taxableSubtotal)||isNum(r.untaxedIncome));
     const valid=rows.filter(x=>isNum(x.shiftIncome));
@@ -442,7 +467,7 @@
       <div class="grid2">${metric('全年應稅所得',year.taxableSubtotal,'blue')}${metric('全年免稅所得',year.untaxedIncome,'green')}${metric('全年應發薪資',year.grossSubtotal,'orange')}${metric('全年實領薪津',year.netPay,'gold')}</div>
       <div class="card" style="margin-top:15px"><h2 class="card-title">每月應稅所得</h2><p class="card-sub">依 PDF「應稅薪資所得」小計，01、02 分別計算後合併。</p>${renderBarRows(taxRows,'taxableSubtotal')}</div>
       <div class="card"><h2 class="card-title">每月免稅所得</h2><p class="card-sub">依應發小計扣除應稅所得，並以原始欄位及核對結果確認。</p>${renderBarRows(taxRows,'untaxedIncome','exempt')}</div>
-      <div class="card"><h2 class="card-title">每月所得明細</h2>${rows.map(r=>`<div class="rowline"><span class="name">${r.month} 月 ${r.status==='parsed'?'':`<span class="badge warn">需核對</span>`}</span><span class="amount">應稅 ${money(r.taxableSubtotal)}</span></div><div class="rowline"><span class="name">免稅所得</span><span class="amount">${money(r.untaxedIncome)}</span></div>`).join('')}</div>
+      <div class="card"><h2 class="card-title">每月所得明細</h2>${rows.map(r=>`<div class="rowline"><span class="name">${r.month} 月</span><span class="amount">應稅 ${money(r.taxableSubtotal)}</span></div><div class="rowline"><span class="name">免稅所得</span><span class="amount">${money(r.untaxedIncome)}</span></div>`).join('')}</div>
       <div class="section-head"><h2>輪班收入分析</h2><span class="badge" style="background:#fff0d9;color:#a56509">四項指定收入</span></div>
       <div class="hero" style="background:linear-gradient(140deg,#0b775f 0%,#159b78 55%,#4ac59e 100%);box-shadow:0 14px 0 rgba(11,119,95,.1),0 19px 34px rgba(11,119,95,.2)"><div class="hero-label">民國 ${y} 年輪班增加收入</div><div class="hero-amount">${money(shiftTotal)}</div><div class="hero-note">加班費、夜點費、危險津貼及其他獎金中的獎工。</div><div class="hero-foot"><div><span>非輪班應發收入</span><strong>${money(nonShiftTotal)}</strong></div><div><span>全年應發薪資</span><strong>${money(year.grossSubtotal)}</strong></div></div></div>
       <div class="grid2" style="margin-top:13px">${metric('加班費',fieldKnown.overtimeFee?fieldTotals.overtimeFee:null,'blue')}${metric('夜點費',fieldKnown.nightMealFee?fieldTotals.nightMealFee:null,'purple')}${metric('危險津貼',fieldKnown.dangerAllowance?fieldTotals.dangerAllowance:null,'gold')}${metric('獎工',fieldKnown.workBonus?fieldTotals.workBonus:null,'green')}</div>
@@ -463,11 +488,9 @@
     const sections=GROUPS.map(g=>{const values=f[g.path]?.values||{};return `<details class="card"><summary style="font-size:13px;font-weight:800;cursor:pointer">${esc(g.title)} <span class="small">（點擊展開）</span></summary><div style="margin-top:12px">${groupRows(values,g.items)}</div></details>`;}).join('');
     const bonus=(f.bonusDetails||[]).map(x=>`<div class="rowline"><span class="name">${esc(x.type)} ${esc(x.quantity||'')}</span><span class="amount">${money(x.amount)}</span></div>`).join('');
     const other=(f.otherDeductionDetails||[]).map(x=>`<div class="rowline"><div style="min-width:0"><div class="name">${esc(x.description||x.itemName)}</div><div class="small">項目代號 ${esc(x.itemCode||'')}</div></div><span class="amount">${money(x.amount)}</span></div>`).join('');
-    const warnings=(d.warnings||[]).map(x=>`<div class="small" style="padding:4px 0;color:#9a6417">• ${esc(x)}</div>`).join('');
-    return `<div class="doc-card"><div class="doc-head"><div><strong>${label}</strong><div class="doc-name">${esc(d.source?.fileName||'')}</div></div>${statusBadge(d.status)}</div>
+    return `<div class="doc-card"><div class="doc-head"><div><strong>${label}</strong><div class="doc-name">${esc(d.source?.fileName||'')}</div></div></div>
       <div class="grid2" style="margin-top:12px">${metric('應發小計',f.grossSubtotal)}${metric('代扣款小計',f.deductionSubtotal)}${metric('實發薪津',f.netPay,'green')}${metric('應稅所得',f.taxableSubtotal,'blue')}</div>
-      <div class="doc-actions"><button class="btn secondary smallbtn" data-pdf-link="${esc(d.source?.fileId||'')}">查看原始 PDF</button>${d.status==='parse_failed'?`<button class="btn smallbtn" data-retry="${esc(d.source?.fileId||'')}">重試解析</button>`:''}</div>
-      ${warnings?`<div class="notice warn" style="margin-top:12px">${warnings}</div>`:''}
+      <div class="doc-actions"><button class="btn secondary smallbtn" data-pdf-link="${esc(d.source?.fileId||'')}">查看原始 PDF</button></div>
       <details class="card" style="margin-top:12px;margin-bottom:10px"><summary style="font-size:13px;font-weight:800;cursor:pointer">薪津統計與核對</summary><div style="margin-top:10px">${[['借支扣款小計',f.loanDeductionSubtotal],['免稅所得（應發減應稅）',f.untaxedIncome],['輪班收入',f.shiftIncome?.total]].map(([k,v])=>`<div class="rowline"><span class="name">${k}</span><span class="amount">${money(v)}</span></div>`).join('')}<div class="rowline"><span class="name">實發核對</span>${f.audit?.netPayMatches===true?'<span class="badge ok">相符</span>':f.audit?.netPayMatches===false?'<span class="badge err">不相符</span>':'<span class="badge warn">待確認</span>'}</div><div class="rowline"><span class="name">應稅＋免稅核對</span>${f.audit?.taxablePlusUntaxedMatches===true?'<span class="badge ok">相符</span>':f.audit?.taxablePlusUntaxedMatches===false?'<span class="badge err">不相符</span>':'<span class="badge warn">待確認</span>'}</div></div></details>
       ${sections}
       ${bonus?`<details class="card"><summary style="font-size:13px;font-weight:800;cursor:pointer">獎金來源細節</summary><div style="margin-top:10px">${bonus}</div></details>`:''}
@@ -479,31 +502,60 @@
   function renderMonthDetail(y,m){
     const summary=getMonthSummary(y,m);const docs=getMonthDocs(y,m);$('detailTitle').textContent=`${m} 月薪津明細`;$('detailSub').textContent=`民國 ${y} 年・${docs.length} 份 PDF`;
     if(!docs.length){$('detailContent').innerHTML='<div class="empty">這個月份尚未匯入 PDF。</div>';return;}
-    const warnings=docs.some(d=>d.status!=='parsed');
-    $('detailContent').innerHTML=`<div class="detail-total"><div class="label">當月總實領薪津（01、02 分別計算後加總）</div><div class="amount">${money(summary?.netPay)}</div><div class="small">${warnings?'部分資料需要核對，請查看各份 PDF 狀態。':'已完成薪津資料核對'}</div></div>
+    $('detailContent').innerHTML=`<div class="detail-total"><div class="label">當月總實領薪津（01、02 分別計算後加總）</div><div class="amount">${money(summary?.netPay)}</div><div class="small">已合併 ${docs.length} 份薪津表資料</div></div>
       <div class="grid2">${metric('當月應發',summary?.grossSubtotal)}${metric('代扣款',summary?.deductionSubtotal)}${metric('應稅所得',summary?.taxableSubtotal,'blue')}${metric('免稅所得',summary?.untaxedIncome,'green')}</div>
       <div class="section-head"><h2>各份薪津表</h2></div>${docs.map(renderDoc).join('')}`;
   }
 
-  function updateAnnualFolderStatus(){
-    const el=$('annualFolderStatus');if(!el)return;
-    const info=state.yearFolderStatus;
-    if(state.yearFolderError){setNotice('annualFolderStatus','年度資料夾清單讀取失敗：'+state.yearFolderError+'。請重新測試連線；程式不會假裝只有 115 年。','error');return;}
-    if(!info){setNotice('annualFolderStatus','等待取得 96 年至目前年度的資料夾清單。','');return;}
-    const missing=(info.missingYears||[]).map(y=>y+'年').join('、');
-    const errors=(state.folderScanErrors||[]).map(x=>x.folderName+'：'+x.error).join('；');
-    const stats=(state.folderScanStats||[]).map(x=>`${x.folderName}：${x.pdfCount===null?'讀取失敗':x.pdfCount+' 份'}`).join('　｜　');
-    let message=`年度資料夾 ${info.foundYearCount||0}/${info.expectedYearCount||20} 個。`;
-    if(missing)message+=' 缺少：'+missing+'。';
-    if(errors)message+=' 讀取錯誤：'+errors+'。';
-    if(stats)message+=' 各年 PDF：'+stats;
-    const complete=info.complete!==false&&!errors;
-    setNotice('annualFolderStatus',message,complete?'success':'warn');
+  function renderPdfReview(){
+    const tabs=$('pdfReviewTabs');const list=$('pdfReviewList');if(!tabs||!list)return;
+    const docs=(state.master?.documents||[]).slice().sort((a,b)=>(Number(b.yearRoc)-Number(a.yearRoc))||(Number(b.month)-Number(a.month))||String(b.documentType).localeCompare(String(a.documentType)));
+    const counts={all:docs.length,attention:docs.filter(d=>d.status==='needs_review'||d.status==='parse_failed').length,needs_review:docs.filter(d=>d.status==='needs_review').length,parse_failed:docs.filter(d=>d.status==='parse_failed').length,parsed:docs.filter(d=>d.status==='parsed').length};
+    const filters=[['all','全部'],['attention','需處理'],['needs_review','待核對'],['parse_failed','解析失敗'],['parsed','已完成']];
+    tabs.innerHTML=filters.map(([key,label])=>`<button type="button" class="review-filter ${state.pdfReviewFilter===key?'active':''}" data-review-filter="${key}" aria-pressed="${state.pdfReviewFilter===key}">${label} ${fmt(counts[key])}</button>`).join('');
+    const filtered=docs.filter(d=>{if(state.pdfReviewFilter==='all')return true;if(state.pdfReviewFilter==='attention')return d.status==='needs_review'||d.status==='parse_failed';return d.status===state.pdfReviewFilter;});
+    if(!docs.length){list.innerHTML='<div class="empty">目前尚未匯入薪津表 PDF。</div>';return;}
+    if(!filtered.length){const message=state.pdfReviewFilter==='attention'||state.pdfReviewFilter==='needs_review'?'目前沒有待核對的薪津表。':state.pdfReviewFilter==='parse_failed'?'目前沒有解析失敗的薪津表。':'目前沒有符合此狀態的薪津表。';list.innerHTML=`<div class="empty">${message}</div>`;return;}
+    list.innerHTML=filtered.map(d=>{
+      const type=d.documentType==='01'?'01 主要薪津表':'02 額外薪津表';
+      const warnings=(d.warnings||[]).slice(0,3).map(w=>`<div>• ${esc(w)}</div>`).join('');
+      const date=`民國 ${Number(d.yearRoc)} 年 ${Number(d.month)} 月`;
+      return `<div class="review-item"><div class="review-item-head"><div class="review-item-title">${date}・${type}</div>${statusBadge(d.status)}</div><div class="review-file">${esc(d.source?.fileName||'')}</div>${warnings?`<div class="review-warnings">${warnings}</div>`:''}<div class="doc-actions"><button class="btn secondary smallbtn" data-pdf-link="${esc(d.source?.fileId||'')}">查看原始 PDF</button>${d.status==='parse_failed'?`<button class="btn smallbtn" data-retry="${esc(d.source?.fileId||'')}">重新處理</button>`:''}</div></div>`;
+    }).join('');
   }
-  function renderSettings(){progressSettingsMeta();$('cloudRevisionText').textContent=state.localMeta.cloudRevision?`v${state.localMeta.cloudRevision}`:'尚未確認';$('lastSyncText').textContent=formatTaipei(state.localMeta.lastCloudSyncAtTaipei);updateAnnualFolderStatus();}
+
+  function updateAnnualFolderStatus(){
+    const info=state.yearFolderStatus;
+    const warningEl=$('yearFolderWarning');
+    const settingEl=$('annualFolderStatus');
+    let warning='';let message='';let kind='';
+    if(state.yearFolderError){
+      warning='年度資料夾清單讀取失敗：'+state.yearFolderError+'。年度選擇器暫時顯示預期年份範圍，請至設定頁重新檢查。';
+      message=warning;kind='error';
+    }else if(!info){
+      message='尚未取得年度資料夾清單。';kind='warn';
+    }else{
+      const years=(info.years||[]).map(x=>x.folderName||(`${x.yearRoc}年`));
+      const foundText=years.length?years.join('、'):'目前沒有找到年度資料夾';
+      const stats=(state.folderScanStats||[]).map(x=>`${x.folderName}：${x.pdfCount===null?'讀取失敗':x.pdfCount+' 份 PDF'}`).join('；');
+      const missing=(info.missingYears||[]).map(y=>y+'年').join('、');
+      const errors=(state.folderScanErrors||[]).map(x=>x.folderName+'：'+x.error).join('；');
+      message=`已找到 ${info.foundYearCount||0}/${info.expectedYearCount||20} 個年度資料夾：${foundText}。`+(stats?` 各年度 PDF 數量：${stats}。`:' PDF 數量尚未完成統計。');
+      if(missing){message+=` 缺少年度：${missing}。`;warning+='缺少年度：'+missing+'。';}
+      if(errors){message+=` 讀取錯誤：${errors}。`;warning+='讀取錯誤：'+errors+'。';}
+      if(info.complete===false&&!warning)warning='年度資料夾數量或年度範圍不完整，請確認資料夾清單。';
+      kind=(info.complete!==false&&!errors&&!missing)?'success':'warn';
+      if(warning)warning='年度資料夾尚未完整：'+warning+'新檔匯入會暫停，直到完整讀取。';
+    }
+    if(settingEl)setNotice('annualFolderStatus',message,kind);
+    if(warningEl){if(warning){warningEl.hidden=false;setNotice('yearFolderWarning',warning,'warn');}else{warningEl.hidden=true;}}
+  }
+  function renderSettings(){progressSettingsMeta();$('lastSyncText').textContent=formatTaipei(state.localMeta.lastCloudSyncAtTaipei);updateAnnualFolderStatus();renderPdfReview();}
   function renderAll(){renderOverview();renderStats();renderSettings();}
-  function go(page){state.page=page;document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+page));const navPage=page==='detail'?'overview':page;document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.page===navPage));if(page==='overview')renderOverview();if(page==='stats')renderStats();if(page==='settings')renderSettings();window.scrollTo({top:0,behavior:'smooth'});}
-  async function testConnection(){try{const res=await api('ping',{});state.lastPing=res.result;state.online=true;$('gasVersionText').textContent='v'+(res.result.version||'—');setNotice('connectionStatus',`連線成功。GAS ${res.result.version} ・ 台灣時間 ${res.result.serverTimeTaipei}`,'success');setSyncPill('ok','雲端連線');toast('GAS 連線成功。');return true;}catch(e){state.online=false;setNotice('connectionStatus',e.message,'error');setSyncPill('err','連線異常');toast('連線測試失敗。');return false;}}
+  function applyPage(page){state.page=page;document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+page));const navPage=page==='detail'?'overview':page;document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.page===navPage));if(page==='overview')renderOverview();if(page==='stats')renderStats();if(page==='settings')renderSettings();window.scrollTo({top:0,behavior:'smooth'});}
+  function go(page){if(!page||page===state.page)return;try{history.pushState({payrollApp:true,page},'','#'+page);}catch(e){}state.pageStack.push(page);applyPage(page);}
+  function navigateBack(){if(state.pageStack.length>1){history.back();return;}if(state.page!=='overview'){go('overview');return;}try{history.pushState({payrollApp:true,page:'overview',guard:true},'','#overview');}catch(e){}}
+  function handlePopState(){if($('modalOverlay')?.classList.contains('show')){closeModal(false);try{history.pushState({payrollApp:true,page:state.page},'','#'+state.page);}catch(e){}return;}if(state.pageStack.length>1){state.pageStack.pop();applyPage(state.pageStack[state.pageStack.length-1]||'overview');return;}applyPage('overview');try{history.pushState({payrollApp:true,page:'overview',guard:true},'','#overview');}catch(e){}}
   async function cloudManualBackup(){try{await saveCloudBackup('manual_backup');setNotice('backupStatus','雲端備份成功，已重新讀取並驗證 JSON。','success');toast('雲端備份完成。');}catch(e){setNotice('backupStatus','雲端備份失敗：'+e.message,'error');toast('雲端備份失敗。');}}
   async function cloudManualRestore(){try{const result=await api('getMaster',{});const r=result.result||{};if(!r.found){toast('雲端目前沒有主 JSON。');return;}const ok=await showModal('雲端還原','將雲端資料與本機紀錄安全合併，不會直接清空本機資料。雲端版本：'+(r.meta?.revision||r.masterData.revision||0)+'；PDF 紀錄：'+(r.masterData.documents||[]).length+' 份。是否繼續？','合併還原');if(!ok)return;await mergeAndSaveCloudMaster(r.masterData,r.meta);setNotice('backupStatus','雲端資料已還原／合併到本機。','success');toast('雲端還原完成。');}catch(e){setNotice('backupStatus','雲端還原失敗：'+e.message,'error');toast('雲端還原失敗。');}}
   function downloadJson(){const data=clone(state.master||emptyMaster());data.exportedAtTaipei=new Intl.DateTimeFormat('sv-SE',{timeZone:TIME_ZONE,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(new Date());data.backupType='local_json_backup';data.appName=APP_NAME;const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json;charset=utf-8'});const a=document.createElement('a');const url=URL.createObjectURL(blob);a.href=url;a.download=`宏和薪津表資料_備份_${taipeiParts().date}.json`;document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);toast('本機 JSON 備份檔已下載。');}
@@ -511,33 +563,38 @@
   async function openPdf(fileId){const win=window.open('about:blank','_blank');try{const result=await api('getPdfLink',{fileId});const url=result.result?.webViewLink;if(url){if(win)win.location.href=url;else toast('瀏覽器封鎖彈出視窗，請允許後再試。');}else{if(win)win.close();toast('GAS 未回傳 PDF 連結。');}}catch(e){if(win)win.close();toast('無法取得 PDF 連結：'+e.message);}}
   async function retryPdf(fileId){try{const r=await api('retryFailedPdf',{fileId});const doc=r.result?.document;if(!doc)throw new Error('GAS 未回傳解析結果。');state.master.documents=mergeDocuments(state.master.documents,[doc]);await saveMaster({dirty:true});await saveCloudBackup('retry_pdf');toast('重試解析完成，資料已備份。');}catch(e){toast('重試失敗：'+e.message);}}
 
+  function isAppInstalled(){return !!(window.matchMedia?.('(display-mode: standalone)').matches||navigator.standalone===true);}
+  function hideInstallEntry(){const card=$('installHomeCard');if(card)card.hidden=true;}
   async function setupManifest(){const base=new URL('.',location.href).href;const iconUrl=new URL('ico.png',base).href;let icons=[{src:iconUrl,sizes:'512x512',type:'image/png',purpose:'any'}];try{const image=new Image();image.src=iconUrl;await new Promise((resolve,reject)=>{image.onload=resolve;image.onerror=reject;});icons=[192,512].map(size=>{const canvas=document.createElement('canvas');canvas.width=size;canvas.height=size;const ctx=canvas.getContext('2d');ctx.drawImage(image,0,0,size,size);return {src:canvas.toDataURL('image/png'),sizes:`${size}x${size}`,type:'image/png',purpose:'any'};});}catch(err){console.warn('Manifest icon resize failed; using ico.png directly.',err);}const manifest={id:base,name:'宏和薪津表',short_name:'宏和薪津',start_url:base,scope:base,display:'standalone',background_color:'#f3f6fb',theme_color:'#eef5ff',lang:'zh-TW',icons};const blob=new Blob([JSON.stringify(manifest)],{type:'application/manifest+json'});const link=document.createElement('link');link.rel='manifest';link.href=URL.createObjectURL(blob);document.head.appendChild(link);}
   function bindEvents(){
     document.querySelectorAll('.navbtn').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
-    $('overviewYearSelect').addEventListener('change',e=>{state.selectedYear=Number(e.target.value);const rows=(state.master?.monthlySummary||[]).filter(x=>Number(x.yearRoc)===state.selectedYear).sort((a,b)=>a.month-b.month);state.selectedMonth=rows.length?rows[rows.length-1].month:(state.selectedYear===96?12:12);renderOverview();});
-    $('statsYearSelect').addEventListener('change',renderStats);
+    document.body.addEventListener('click',e=>{const step=e.target.closest('[data-year-step]');if(step){changeYearWheel(step.dataset.wheel,Number(step.dataset.yearStep));return;}});
+    ['overviewYearWheel','statsYearWheel'].forEach(id=>{const el=$(id);let startY=null;el.addEventListener('touchstart',e=>{startY=e.touches[0].clientY;},{passive:true});el.addEventListener('touchend',e=>{if(startY===null)return;const delta=e.changedTouches[0].clientY-startY;startY=null;if(Math.abs(delta)>22)changeYearWheel(id,delta<0?1:-1);},{passive:true});});
     document.body.addEventListener('click',e=>{
+      const reviewFilter=e.target.closest('[data-review-filter]');if(reviewFilter){state.pdfReviewFilter=reviewFilter.dataset.reviewFilter;renderPdfReview();return;}
       const goBtn=e.target.closest('[data-go]');if(goBtn){go(goBtn.dataset.go);return;}
       const monthBtn=e.target.closest('[data-open-month]');if(monthBtn){const [y,m]=monthBtn.dataset.openMonth.split('|').map(Number);state.selectedYear=y;state.selectedMonth=m;renderMonthDetail(y,m);go('detail');return;}
       const pdfBtn=e.target.closest('[data-pdf-link]');if(pdfBtn){openPdf(pdfBtn.dataset.pdfLink);return;}
       const retryBtn=e.target.closest('[data-retry]');if(retryBtn){retryPdf(retryBtn.dataset.retry);return;}
     });
-    $('detailBackBtn').addEventListener('click',()=>go('overview'));
+    $('detailBackBtn').addEventListener('click',navigateBack);
     $('modalCancel').addEventListener('click',()=>closeModal(false));$('modalConfirm').addEventListener('click',()=>closeModal(true));$('modalOverlay').addEventListener('click',e=>{if(e.target===$('modalOverlay'))closeModal(false);});
-    $('testConnectionBtn').addEventListener('click',testConnection);
     $('syncNowBtn').addEventListener('click',async()=>{try{await autoCloudSync();}catch(e){setNotice('backupStatus','版本同步失敗：'+e.message,'error');}await scanAndImportNewPdfs(true);});
     $('cloudBackupBtn').addEventListener('click',cloudManualBackup);$('cloudRestoreBtn').addEventListener('click',cloudManualRestore);$('localBackupBtn').addEventListener('click',downloadJson);$('localRestoreBtn').addEventListener('click',()=>$('restoreFileInput').click());
     $('restoreFileInput').addEventListener('change',async e=>{const f=e.target.files?.[0];if(f)await localRestore(f);e.target.value='';});
-    $('installAppBtn').addEventListener('click',async()=>{if(state.installPrompt){state.installPrompt.prompt();const choice=await state.installPrompt.userChoice;state.installPrompt=null;toast(choice?.outcome==='accepted'?'已啟動安裝程序。':'已取消安裝。');return;}const ua=navigator.userAgent||'';const isIOS=/iPhone|iPad|iPod/i.test(ua);await showModal('加入主畫面',isIOS?'請使用 Safari 開啟本程式，點擊底部「分享」圖示，再選擇「加入主畫面」。':'目前瀏覽器沒有提供直接安裝提示。請從瀏覽器選單尋找「安裝應用程式」或「新增至主畫面」。','知道了');});
-    window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();state.installPrompt=e;$('installAppBtn').textContent='安裝宏和薪津表';});
-    window.addEventListener('appinstalled',()=>{state.installPrompt=null;$('installAppBtn').textContent='已安裝宏和薪津表';toast('安裝完成。');});
-    window.addEventListener('online',()=>{setSyncPill('ok','網路已恢復');startupSync();});
-    window.addEventListener('offline',()=>{state.online=false;setSyncPill('warn','離線使用');setNotice('backupStatus','目前離線。本機資料仍可查詢；待網路恢復後會重新同步。','warn');});
+    $('installAppBtn').addEventListener('click',async()=>{if(state.installPrompt){state.installPrompt.prompt();const choice=await state.installPrompt.userChoice;state.installPrompt=null;if(choice?.outcome==='accepted'){toast('已送出安裝要求；完成安裝後入口會自動隱藏。');}else toast('已取消安裝。');return;}const ua=navigator.userAgent||'';const isIOS=/iPhone|iPad|iPod/i.test(ua);await showModal('加入主畫面',isIOS?'請使用 Safari 開啟本程式，點擊底部「分享」圖示，再選擇「加入主畫面」。':'目前瀏覽器沒有提供直接安裝提示。請從瀏覽器選單尋找「安裝應用程式」或「新增至主畫面」。','知道了');});
+    window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();state.installPrompt=e;if(!isAppInstalled())$('installHomeCard').hidden=false;});
+    window.addEventListener('appinstalled',()=>{state.installPrompt=null;hideInstallEntry();toast('安裝完成。');});
+    window.addEventListener('online',()=>{startupSync();});
+    window.addEventListener('offline',()=>{state.online=false;setNotice('backupStatus','目前離線。本機資料仍可查詢；待網路恢復後會重新同步。','warn');});
   }
   async function init(){
+    try{history.replaceState({payrollApp:true,page:'overview',root:true},'','#overview');history.pushState({payrollApp:true,page:'overview',guard:true},'','#overview');}catch(e){}
+    window.addEventListener('popstate',handlePopState);
     await setupManifest();bindEvents();
+    if(isAppInstalled())hideInstallEntry();
     try{await loadPersisted();await dbSet('master',state.master);await dbSet('localMeta',state.localMeta);}
-    catch(e){setNotice('connectionStatus','本機資料庫初始化失敗：'+e.message,'error');}
+    catch(e){toast('本機資料庫初始化失敗：'+e.message);}
     const params=new URLSearchParams(location.search);if(params.get('page')==='settings')go('settings');
     await startupSync();
     renderAll();
