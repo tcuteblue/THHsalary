@@ -90,13 +90,13 @@
     .badge{font-size:12px;padding:6px 10px;font-weight:850}
     .year-control{margin:14px 0 17px}
     .select,.input{font-size:17px;padding:14px 15px;border:1px solid #cddbef;border-radius:16px;box-shadow:0 4px 10px rgba(30,67,118,.06);font-weight:750}
-    .year-wheel{display:flex;align-items:center;justify-content:center;gap:16px;width:100%;padding:10px 14px;border:1px solid #d7e4f4;border-radius:20px;background:linear-gradient(145deg,#fff,#edf5ff);box-shadow:0 5px 0 rgba(33,75,130,.07),0 9px 16px rgba(35,68,112,.08);touch-action:pan-y;user-select:none}
-    .year-wheel-track{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:145px;height:112px;overflow:hidden;position:relative;will-change:transform;transition:transform .18s cubic-bezier(.2,.75,.25,1);cursor:ns-resize;touch-action:pan-y}.year-wheel-track.dragging{transition:none}.year-wheel{overflow:hidden;touch-action:none}.year-wheel-item{pointer-events:none}
-    .year-wheel-item{height:30px;line-height:30px;font-size:15px;font-weight:750;color:#9aa9bd;opacity:.7;white-space:nowrap}
-    .year-wheel-item.current{height:42px;line-height:42px;font-size:25px;font-weight:950;color:#174f96;opacity:1}
-    .year-wheel-arrows{display:flex;flex-direction:column;gap:8px}
-    .year-wheel-arrow{width:42px;height:39px;border:1px solid #cbdcf1;border-radius:13px;background:linear-gradient(145deg,#fff,#e4efff);color:#1757ad;font-size:21px;font-weight:900;box-shadow:0 3px 0 #c8d9ef}
-    .year-wheel-arrow:active{transform:translateY(2px);box-shadow:0 1px 0 #c8d9ef}
+    .year-wheel{--year-row-height:43px;position:relative;display:block;width:100%;height:215px;overflow-y:auto;overflow-x:hidden;padding:86px 0;border:1px solid #c8dcef;border-radius:21px;background:linear-gradient(180deg,#f8fbff 0%,#fff 24%,#fff 76%,#f2f7ff 100%);box-shadow:0 5px 0 rgba(33,75,130,.07),0 9px 16px rgba(35,68,112,.08);scroll-snap-type:y mandatory;scroll-padding-block:86px;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;touch-action:pan-y;user-select:none}
+    .year-wheel::-webkit-scrollbar{display:none}
+    .year-wheel-hint{text-align:center;font-size:12px;color:#8392a8;margin-top:7px}
+    .year-wheel:before{content:"";position:absolute;left:9px;right:9px;top:86px;height:43px;border:1px solid rgba(42,112,190,.24);border-radius:12px;background:linear-gradient(90deg,rgba(220,238,255,.72),rgba(236,245,255,.92),rgba(220,238,255,.72));box-shadow:inset 0 1px 0 rgba(255,255,255,.9);pointer-events:none;z-index:0}
+    .year-wheel-item{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;width:100%;height:43px;min-height:43px;padding:0 12px;border:0;background:transparent;color:#8b9db6;font-size:15px;font-weight:750;letter-spacing:.02em;white-space:nowrap;scroll-snap-align:center;scroll-snap-stop:normal;transition:color .12s ease,font-size .12s ease,opacity .12s ease;opacity:.82}
+    .year-wheel-item.centered{color:#174f96;font-size:22px;font-weight:950;opacity:1;text-shadow:0 1px 0 #fff}
+    .year-wheel-item:focus-visible{outline:2px solid #3684d7;outline-offset:-4px;border-radius:10px}
     .month-grid{gap:10px}
     .month-tile{min-height:105px;padding:14px 12px;border:1px solid #d7e4f4;border-radius:19px;background:linear-gradient(155deg,#fff,#f1f7ff);box-shadow:0 5px 0 rgba(33,75,130,.07),0 9px 15px rgba(35,68,112,.08);transition:transform .12s,box-shadow .12s}
     .month-tile:nth-child(4n+2){background:linear-gradient(155deg,#fff,#fff5e6)}
@@ -186,14 +186,14 @@
   <main>
     <section class="page active" id="page-overview">
       <div class="page-title">薪津總覽</div><p class="page-sub" id="overviewSub">依年度及月份查詢薪津資料</p>
-      <div class="year-control"><div class="year-wheel" id="overviewYearWheel" data-year-picker="overview" aria-label="選擇薪津年度"></div></div>
+      <div class="year-control"><div class="year-wheel" id="overviewYearWheel" data-year-picker="overview" aria-label="選擇薪津年度"></div><div class="year-wheel-hint">上下滑動年份清單，中央年份為目前選取</div></div>
       <div class="notice warn" id="yearFolderWarning" hidden></div>
       <div class="install-home" id="installHomeCard"><button class="btn secondary full" id="installAppBtn">安裝／加入主畫面</button></div>
       <div id="overviewContent"></div>
     </section>
     <section class="page" id="page-stats">
       <div class="page-title">年度統計</div><p class="page-sub">應稅、免稅、實領薪資與輪班收入集中分析。</p>
-      <div class="year-control"><div class="year-wheel" id="statsYearWheel" data-year-picker="stats" aria-label="選擇統計年度"></div></div>
+      <div class="year-control"><div class="year-wheel" id="statsYearWheel" data-year-picker="stats" aria-label="選擇統計年度"></div><div class="year-wheel-hint">上下滑動年份清單，中央年份為目前選取</div></div>
       <div id="statsContent"></div>
     </section>
     <section class="page" id="page-settings">
@@ -207,6 +207,12 @@
         <div id="annualFolderStatus" class="notice" style="margin-bottom:12px">等待取得 96 年至目前年度的資料夾清單。</div>
         <button class="btn full" id="syncNowBtn">立即檢查並同步新 PDF</button>
         <div class="notice" style="margin-bottom:0">新增 PDF 會自動解析；解析結果先存本機，再自動備份到雲端。若雲端備份失敗，會保留待同步狀態。</div>
+      </div>
+      <div class="card">
+        <div class="section-head" style="margin:0 0 8px"><h2>PDF 診斷報告</h2><span class="badge warn">唯讀檢查</span></div>
+        <p class="card-sub">盤點 96 年起各年度資料夾、PDF 數量與檔案類型，對照既有解析紀錄，並抽樣測試一份 PDF 的 OCR。診斷不會修改薪津資料或原始 PDF；測試會建立暫存文件並在完成後移入垃圾桶。</p>
+        <button class="btn full" id="downloadPdfDiagnosticsBtn">產生並下載 PDF 診斷 JSON</button>
+        <div class="small" id="pdfDiagnosticsStatus" style="margin-top:9px">報告不包含薪資金額或完整 OCR 文字。下載後可直接傳給 ChatGPT 檢查。</div>
       </div>
       <div class="card">
         <h2 class="card-title">PDF 核對與處理</h2>
@@ -229,7 +235,7 @@
         <div class="notice" id="backupStatus" style="margin-bottom:10px">雲端與本機同步狀態尚未確認。</div>
         <div class="rowline"><span class="name">最後同步時間</span><span class="amount" id="lastSyncText">尚無紀錄</span></div>
       </div>
-      <div class="footer-note">前端版本 1.4.0 ・ 宏和薪津表</div>
+      <div class="footer-note">前端版本 1.6.0 ・ 宏和薪津表</div>
     </section>
     <section class="page" id="page-detail">
       <div class="detail-head"><button class="backbtn" id="detailBackBtn" aria-label="返回薪津總覽">‹</button><div><h2 id="detailTitle">月份明細</h2><div class="small" id="detailSub"></div></div></div>
@@ -413,16 +419,79 @@
   }
   function progressSettingsMeta(){const m=state.master?.statistics||{};$('docCountMetric').textContent=fmt(m.documentCount||0);$('reviewCountMetric').textContent=fmt((m.needsReviewCount||0)+(m.failedCount||0));}
 
-  function yearsAvailable(){const years=new Set();(state.master?.annualSummary||[]).forEach(x=>years.add(Number(x.yearRoc)));(state.master?.documents||[]).forEach(x=>years.add(Number(x.yearRoc)));(state.yearFolders||[]).forEach(x=>years.add(Number(x.yearRoc)));const now=taipeiParts();if(state.yearFolderError){for(let y=96;y<=now.year-1911;y++)years.add(y);}if(!years.size)years.add(now.year-1911);return [...years].filter(x=>x>=96).sort((a,b)=>b-a);}
+  function yearsAvailable(){const years=new Set();(state.master?.annualSummary||[]).forEach(x=>years.add(Number(x.yearRoc)));(state.master?.documents||[]).forEach(x=>years.add(Number(x.yearRoc)));(state.yearFolders||[]).forEach(x=>years.add(Number(x.yearRoc)));const now=taipeiParts();for(let y=96;y<=now.year-1911;y++)years.add(y);if(!years.size)years.add(now.year-1911);return [...years].filter(x=>x>=96).sort((a,b)=>b-a);}
+  const YEAR_WHEEL_ROW_HEIGHT = 43;
   function renderYearWheel(id,preferred){
-    const el=$(id);if(!el)return;const years=yearsAvailable();if(!years.length)years.push(taipeiParts().year-1911);
-    const current=years.includes(Number(preferred))?Number(preferred):years[0];const index=years.indexOf(current);
-    const newer=years[index-1],older=years[index+1];
-    const item=(y,cls='')=>`<div class="year-wheel-item ${cls}">${y?`民國 ${y} 年`:''}</div>`;
-    el.innerHTML=`<div class="year-wheel-track" data-wheel-track="${id}">${item(newer)}${item(current,'current')}${item(older)}</div><div class="year-wheel-arrows"><button type="button" class="year-wheel-arrow" data-year-step="1" data-wheel="${id}" aria-label="較新年份" ${!newer?'disabled':''}>⌃</button><button type="button" class="year-wheel-arrow" data-year-step="-1" data-wheel="${id}" aria-label="較舊年份" ${!older?'disabled':''}>⌄</button></div>`;
+    const el=$(id);if(!el)return;
+    const years=yearsAvailable().sort((a,b)=>a-b);
+    if(!years.length)years.push(taipeiParts().year-1911);
+    const current=years.includes(Number(preferred))?Number(preferred):years[years.length-1];
+    const index=years.indexOf(current);
     el.dataset.currentYear=String(current);
+    el.innerHTML=years.map(y=>`<button type="button" class="year-wheel-item ${y===current?'centered':''}" data-wheel-year="${y}" aria-current="${y===current?'true':'false'}">民國 ${y} 年</button>`).join('');
+    requestAnimationFrame(()=>{
+      if(!$(id))return;
+      el.scrollTop=index*YEAR_WHEEL_ROW_HEIGHT;
+      updateYearWheelCenter(el);
+    });
   }
-  function changeYearWheel(id,step){const el=$(id);if(!el)return;const years=yearsAvailable();const current=Number(el.dataset.currentYear||state.selectedYear||years[0]);const index=years.indexOf(current);const nextIndex=Math.max(0,Math.min(years.length-1,index-step));const next=years[nextIndex];if(!next||next===current)return;state.selectedYear=next;state.selectedMonth=null;renderYearWheel(id,next);if(id==='overviewYearWheel')renderOverview();else renderStats();}
+  function getCenteredYearItem(el){
+    const rect=el.getBoundingClientRect();
+    const center=rect.top+rect.height/2;
+    let closest=null,minDistance=Infinity;
+    el.querySelectorAll('[data-wheel-year]').forEach(item=>{
+      const itemRect=item.getBoundingClientRect();
+      const distance=Math.abs(itemRect.top+itemRect.height/2-center);
+      if(distance<minDistance){minDistance=distance;closest=item;}
+    });
+    return closest;
+  }
+  function updateYearWheelCenter(el){
+    const closest=getCenteredYearItem(el);
+    if(!closest)return;
+    el.querySelectorAll('[data-wheel-year]').forEach(item=>{
+      const active=item===closest;
+      item.classList.toggle('centered',active);
+      item.setAttribute('aria-current',active?'true':'false');
+    });
+    el.dataset.centerYear=closest.dataset.wheelYear;
+  }
+  function settleYearWheel(el){
+    if(!el)return;
+    updateYearWheelCenter(el);
+    const item=getCenteredYearItem(el);
+    if(!item)return;
+    const year=Number(item.dataset.wheelYear);
+    const items=[...el.querySelectorAll('[data-wheel-year]')];
+    const index=items.indexOf(item);
+    const targetTop=index*YEAR_WHEEL_ROW_HEIGHT;
+    if(Math.abs(el.scrollTop-targetTop)>1.5){
+      el.scrollTo({top:targetTop,behavior:'smooth'});
+      return;
+    }
+    const id=el.id;
+    if(!year||year===Number(state.selectedYear))return;
+    state.selectedYear=year;
+    state.selectedMonth=null;
+    if(id==='overviewYearWheel')renderOverview();
+    else if(id==='statsYearWheel')renderStats();
+  }
+  function scheduleYearWheelSettle(el){
+    updateYearWheelCenter(el);
+    clearTimeout(el._yearWheelSettleTimer);
+    el._yearWheelSettleTimer=setTimeout(()=>settleYearWheel(el),180);
+  }
+  function bindYearWheel(id){
+    const el=$(id);if(!el)return;
+    el.addEventListener('scroll',()=>scheduleYearWheelSettle(el),{passive:true});
+    el.addEventListener('click',e=>{
+      const item=e.target.closest('[data-wheel-year]');
+      if(!item)return;
+      const items=[...el.querySelectorAll('[data-wheel-year]')];
+      const index=items.indexOf(item);
+      if(index>=0)el.scrollTo({top:index*YEAR_WHEEL_ROW_HEIGHT,behavior:'smooth'});
+    });
+  }
   function getMonthSummary(y,m){return (state.master?.monthlySummary||[]).find(x=>Number(x.yearRoc)===Number(y)&&Number(x.month)===Number(m))||null;}
   function getYearSummary(y){return (state.master?.annualSummary||[]).find(x=>Number(x.yearRoc)===Number(y))||null;}
   function getMonthDocs(y,m){return (state.master?.documents||[]).filter(d=>Number(d.yearRoc)===Number(y)&&Number(d.month)===Number(m)).sort((a,b)=>String(a.documentType).localeCompare(String(b.documentType)));}
@@ -538,13 +607,17 @@
       const years=(info.years||[]).map(x=>x.folderName||(`${x.yearRoc}年`));
       const foundText=years.length?years.join('、'):'目前沒有找到年度資料夾';
       const stats=(state.folderScanStats||[]).map(x=>`${x.folderName}：${x.pdfCount===null?'讀取失敗':`共 ${x.pdfCount} 份 PDF／薪津表 ${x.payrollPdfCount??'—'} 份／其他 ${x.ignoredPdfCount??'—'} 份`}`).join('；');
-      const totalPdf=(state.folderScanStats||[]).reduce((n,x)=>n+(Number.isFinite(Number(x.pdfCount))?Number(x.pdfCount):0),0);
-      const totalPayroll=(state.folderScanStats||[]).reduce((n,x)=>n+(Number.isFinite(Number(x.payrollPdfCount))?Number(x.payrollPdfCount):0),0);
-      const totalIgnored=(state.folderScanStats||[]).reduce((n,x)=>n+(Number.isFinite(Number(x.ignoredPdfCount))?Number(x.ignoredPdfCount):0),0);
+      const readableStats=(state.folderScanStats||[]).filter(x=>x.status==='ok');
+      const totalPdf=readableStats.reduce((n,x)=>n+(Number.isFinite(Number(x.pdfCount))?Number(x.pdfCount):0),0);
+      const totalPayroll=readableStats.reduce((n,x)=>n+(Number.isFinite(Number(x.payrollPdfCount))?Number(x.payrollPdfCount):0),0);
+      const totalIgnored=readableStats.reduce((n,x)=>n+(Number.isFinite(Number(x.ignoredPdfCount))?Number(x.ignoredPdfCount):0),0);
       const missing=(info.missingYears||[]).map(y=>y+'年').join('、');
+      const duplicateFolders=(info.duplicateYearFolders||[]).map(x=>`${x.folderName}（${x.folderId}）`).join('、');
       const errors=(state.folderScanErrors||[]).map(x=>x.folderName+'：'+x.error).join('；');
-      message=`已找到 ${info.foundYearCount||0}/${info.expectedYearCount||20} 個年度資料夾：${foundText}。`+(stats?` 全部年度共 ${totalPdf} 份 PDF，其中符合薪津表檔名規則 ${totalPayroll} 份，其他 PDF ${totalIgnored} 份。各年度統計：${stats}。`:' PDF 數量尚未完成統計。');
+      const partialCountLabel=(info.complete===false||errors)?'已成功讀取的年度共':'全部年度共';
+      message=`已找到 ${info.foundYearCount||0}/${info.expectedYearCount||20} 個年度資料夾（不同年度 ${info.uniqueYearCount??info.foundYearCount??0}）：${foundText}。`+(stats?` ${partialCountLabel} ${totalPdf} 份 PDF，其中符合薪津表檔名規則 ${totalPayroll} 份，其他 PDF ${totalIgnored} 份。各年度統計：${stats}。`:' PDF 數量尚未完成統計。');
       if(missing){message+=` 缺少年度：${missing}。`;warning+='缺少年度：'+missing+'。';}
+      if(duplicateFolders){message+=` 重複年度資料夾：${duplicateFolders}。`;warning+='重複年度資料夾：'+duplicateFolders+'。';}
       if(errors){message+=` 讀取錯誤：${errors}。`;warning+='讀取錯誤：'+errors+'。';}
       if(info.complete===false&&!warning)warning='年度資料夾數量或年度範圍不完整，請確認資料夾清單。';
       kind=(info.complete!==false&&!errors&&!missing)?'success':'warn';
@@ -566,23 +639,63 @@
   async function openPdf(fileId){const win=window.open('about:blank','_blank');try{const result=await api('getPdfLink',{fileId});const url=result.result?.webViewLink;if(url){if(win)win.location.href=url;else toast('瀏覽器封鎖彈出視窗，請允許後再試。');}else{if(win)win.close();toast('GAS 未回傳 PDF 連結。');}}catch(e){if(win)win.close();toast('無法取得 PDF 連結：'+e.message);}}
   async function retryPdf(fileId){try{const r=await api('retryFailedPdf',{fileId});const doc=r.result?.document;if(!doc)throw new Error('GAS 未回傳解析結果。');state.master.documents=mergeDocuments(state.master.documents,[doc]);await saveMaster({dirty:true});await saveCloudBackup('retry_pdf');toast('重試解析完成，資料已備份。');}catch(e){toast('重試失敗：'+e.message);}}
 
+  async function downloadPdfDiagnostics(){
+    const btn=$('downloadPdfDiagnosticsBtn');
+    const status=$('pdfDiagnosticsStatus');
+    if(btn)btn.disabled=true;
+    if(status)status.textContent='正在盤點所有年度資料夾、比對 PDF 紀錄，並抽樣執行一次 OCR……';
+    try{
+      const envelope=await api('pdfDiagnostics',{runOcrSample:true});
+      const server=envelope.result||{};
+      const localDocs=state.master?.documents||[];
+      const localStatusCounts={};
+      localDocs.forEach(doc=>{const k=String(doc.status||'unknown');localStatusCounts[k]=(localStatusCounts[k]||0)+1;});
+      const report={
+        reportType:'honghe-payroll-pdf-diagnostics-client-wrapper',
+        reportVersion:1,
+        createdAtTaipei:new Intl.DateTimeFormat('sv-SE',{timeZone:TIME_ZONE,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(new Date()),
+        frontendVersion:'1.6.0',
+        appName:APP_NAME,
+        client:{
+          timezone:TIME_ZONE,
+          online:navigator.onLine,
+          localDocumentCount:localDocs.length,
+          localStatusCounts:localStatusCounts,
+          localVersion:Number(state.localMeta.localVersion||0),
+          syncedLocalVersion:Number(state.localMeta.syncedLocalVersion||0),
+          cloudRevision:Number(state.localMeta.cloudRevision||0),
+          lastCloudSyncAtTaipei:state.localMeta.lastCloudSyncAtTaipei||null,
+          lastScanAtTaipei:state.localMeta.lastScanAtTaipei||null,
+          lastObservedFolderScanStats:state.folderScanStats||[],
+          lastObservedFolderScanErrors:state.folderScanErrors||[],
+          lastObservedYearFolderStatus:state.yearFolderStatus||null,
+          lastKnownGasVersion:state.lastPing?.version||null,
+          indexedDbName:DB_NAME
+        },
+        server:server
+      };
+      const blob=new Blob([JSON.stringify(report,null,2)],{type:'application/json;charset=utf-8'});
+      const url=URL.createObjectURL(blob);
+      const a=document.createElement('a');
+      a.href=url;
+      a.download=`宏和薪津表_PDF診斷報告_${taipeiParts().date}.json`;
+      document.body.appendChild(a);a.click();a.remove();
+      setTimeout(()=>URL.revokeObjectURL(url),1500);
+      if(status)status.textContent='診斷報告已下載。請直接將 JSON 檔傳給 ChatGPT；報告不含薪資金額及完整 OCR 文字。';
+      toast('PDF 診斷 JSON 已下載。');
+    }catch(err){
+      if(status)status.textContent='診斷失敗：'+(err.message||String(err));
+      toast('無法產生 PDF 診斷報告。');
+      console.error(err);
+    }finally{if(btn)btn.disabled=false;}
+  }
+
   function isAppInstalled(){return !!(window.matchMedia?.('(display-mode: standalone)').matches||navigator.standalone===true);}
   function hideInstallEntry(){const card=$('installHomeCard');if(card)card.hidden=true;}
   async function setupManifest(){const base=new URL('.',location.href).href;const iconUrl=new URL('ico.png',base).href;let icons=[{src:iconUrl,sizes:'512x512',type:'image/png',purpose:'any'}];try{const image=new Image();image.src=iconUrl;await new Promise((resolve,reject)=>{image.onload=resolve;image.onerror=reject;});icons=[192,512].map(size=>{const canvas=document.createElement('canvas');canvas.width=size;canvas.height=size;const ctx=canvas.getContext('2d');ctx.drawImage(image,0,0,size,size);return {src:canvas.toDataURL('image/png'),sizes:`${size}x${size}`,type:'image/png',purpose:'any'};});}catch(err){console.warn('Manifest icon resize failed; using ico.png directly.',err);}const manifest={id:base,name:'宏和薪津表',short_name:'宏和薪津表',start_url:base,scope:base,display:'standalone',background_color:'#f3f6fb',theme_color:'#eef5ff',lang:'zh-TW',icons};const blob=new Blob([JSON.stringify(manifest)],{type:'application/manifest+json'});const link=document.createElement('link');link.rel='manifest';link.href=URL.createObjectURL(blob);document.head.appendChild(link);}
   function bindEvents(){
     document.querySelectorAll('.navbtn').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
-    document.body.addEventListener('click',e=>{const step=e.target.closest('[data-year-step]');if(step){changeYearWheel(step.dataset.wheel,Number(step.dataset.yearStep));return;}});
-    ['overviewYearWheel','statsYearWheel'].forEach(id=>{
-      const el=$(id);let startY=null,lastY=null,dragTrack=null;
-      const begin=(y)=>{startY=y;lastY=y;dragTrack=el.querySelector('.year-wheel-track');if(dragTrack)dragTrack.classList.add('dragging');};
-      const move=(y)=>{if(startY===null||!dragTrack)return;lastY=y;const delta=Math.max(-48,Math.min(48,y-startY));dragTrack.style.transform=`translateY(${delta}px)`;};
-      const finish=(y)=>{if(startY===null)return;const delta=y-startY;if(dragTrack){dragTrack.classList.remove('dragging');dragTrack.style.transform='';}startY=null;lastY=null;dragTrack=null;if(Math.abs(delta)>=18){const steps=Math.max(1,Math.min(5,Math.round(Math.abs(delta)/42)));changeYearWheel(id,delta<0?steps:-steps);}};
-      el.addEventListener('touchstart',e=>{if(e.touches.length===1)begin(e.touches[0].clientY);},{passive:true});
-      el.addEventListener('touchmove',e=>{if(e.touches.length===1)move(e.touches[0].clientY);},{passive:true});
-      el.addEventListener('touchend',e=>{if(e.changedTouches.length)finish(e.changedTouches[0].clientY);},{passive:true});
-      el.addEventListener('touchcancel',()=>finish(startY??0),{passive:true});
-      el.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>5){e.preventDefault();changeYearWheel(id,e.deltaY>0?-1:1);}},{passive:false});
-    });
+    ['overviewYearWheel','statsYearWheel'].forEach(bindYearWheel);
     document.body.addEventListener('click',e=>{
       const reviewFilter=e.target.closest('[data-review-filter]');if(reviewFilter){state.pdfReviewFilter=reviewFilter.dataset.reviewFilter;renderPdfReview();return;}
       const goBtn=e.target.closest('[data-go]');if(goBtn){go(goBtn.dataset.go);return;}
@@ -593,7 +706,7 @@
     $('detailBackBtn').addEventListener('click',navigateBack);
     $('modalCancel').addEventListener('click',()=>closeModal(false));$('modalConfirm').addEventListener('click',()=>closeModal(true));$('modalOverlay').addEventListener('click',e=>{if(e.target===$('modalOverlay'))closeModal(false);});
     $('syncNowBtn').addEventListener('click',async()=>{try{await autoCloudSync();}catch(e){setNotice('backupStatus','版本同步失敗：'+e.message,'error');}await scanAndImportNewPdfs(true);});
-    $('cloudBackupBtn').addEventListener('click',cloudManualBackup);$('cloudRestoreBtn').addEventListener('click',cloudManualRestore);$('localBackupBtn').addEventListener('click',downloadJson);$('localRestoreBtn').addEventListener('click',()=>$('restoreFileInput').click());
+    $('cloudBackupBtn').addEventListener('click',cloudManualBackup);$('cloudRestoreBtn').addEventListener('click',cloudManualRestore);$('localBackupBtn').addEventListener('click',downloadJson);$('localRestoreBtn').addEventListener('click',()=>$('restoreFileInput').click());$('downloadPdfDiagnosticsBtn').addEventListener('click',downloadPdfDiagnostics);
     $('restoreFileInput').addEventListener('change',async e=>{const f=e.target.files?.[0];if(f)await localRestore(f);e.target.value='';});
     $('installAppBtn').addEventListener('click',async()=>{if(state.installPrompt){state.installPrompt.prompt();const choice=await state.installPrompt.userChoice;state.installPrompt=null;if(choice?.outcome==='accepted'){toast('已送出安裝要求；完成安裝後入口會自動隱藏。');}else toast('已取消安裝。');return;}const ua=navigator.userAgent||'';const isIOS=/iPhone|iPad|iPod/i.test(ua);await showModal('加入主畫面',isIOS?'請使用 Safari 開啟本程式，點擊底部「分享」圖示，再選擇「加入主畫面」。':'目前瀏覽器沒有提供直接安裝提示。請從瀏覽器選單尋找「安裝應用程式」或「新增至主畫面」。','知道了');});
     window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();state.installPrompt=e;if(!isAppInstalled())$('installHomeCard').hidden=false;});
