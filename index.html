@@ -198,14 +198,14 @@
     <section class="page" id="page-settings">
       <div class="page-title">設定</div><p class="page-sub">PDF 同步、備份與還原。</p>
       <div class="card">
-        <div class="section-head" style="margin:0 0 8px"><h2>PDF 雲端同步</h2><span class="badge blue">自動解析新檔</span></div>
-        <p class="card-sub">每月 10 日起，開啟程式時掃描所有年度資料夾。只處理尚未解析過的檔案；舊 PDF 不重新讀取。</p>
+        <div class="section-head" style="margin:0 0 8px"><h2>PDF 雲端同步</h2><span class="badge blue">手動抽樣後批次</span></div>
+        <p class="card-sub">開啟程式時不會自動掃描或執行 OCR。請手動啟動檢查；系統會先抽樣測試一份候選 PDF，確認 OCR 與欄位解析流程可執行並經你同意後，才開始批次處理新檔及既有失敗紀錄。</p>
         <div class="grid2"><div class="metric"><div class="label">已保存 PDF 紀錄</div><div class="value" id="docCountMetric">0</div></div><div class="metric"><div class="label">待核對／失敗</div><div class="value" id="reviewCountMetric">0</div></div></div>
         <div class="progress" id="syncProgressWrap" style="display:none"><i id="syncProgressBar"></i></div>
         <div class="small" id="syncProgressText" style="margin:7px 0 11px">尚未執行同步</div>
         <div id="annualFolderStatus" class="notice" style="margin-bottom:12px">等待取得 96 年至目前年度的資料夾清單。</div>
-        <button class="btn full" id="syncNowBtn">立即檢查並同步新 PDF</button>
-        <div class="notice" style="margin-bottom:0">新增 PDF 會自動解析；解析結果先存本機，再自動備份到雲端。若雲端備份失敗，會保留待同步狀態。</div>
+        <button class="btn full" id="syncNowBtn">手動檢查 PDF／抽樣通過後批次處理</button>
+        <div class="notice" style="margin-bottom:0">抽樣 OCR 與薪津欄位解析都成功後，才會詢問是否開始批次解析。每批結果先存本機，再自動備份到雲端；若遇到連續轉換錯誤會自動停止。既有失敗紀錄只有在手動抽樣通過並確認後才會重試，也可逐筆重新處理。</div>
       </div>
       <div class="card">
         <div class="section-head" style="margin:0 0 8px"><h2>PDF 診斷報告</h2><span class="badge warn">唯讀檢查</span></div>
@@ -234,7 +234,7 @@
         <div class="notice" id="backupStatus" style="margin-bottom:10px">雲端與本機同步狀態尚未確認。</div>
         <div class="rowline"><span class="name">最後同步時間</span><span class="amount" id="lastSyncText">尚無紀錄</span></div>
       </div>
-      <div class="footer-note">前端版本 1.7.0 ・ 宏和薪津表</div>
+      <div class="footer-note">前端版本 1.8.0 ・ 宏和薪津表</div>
     </section>
     <section class="page" id="page-detail">
       <div class="detail-head"><button class="backbtn" id="detailBackBtn" aria-label="返回薪津總覽">‹</button><div><h2 id="detailTitle">月份明細</h2><div class="small" id="detailSub"></div></div></div>
@@ -387,27 +387,50 @@
     if(state.syncing)return;state.syncing=true;$('syncNowBtn').disabled=true;$('syncProgressWrap').style.display='block';
     const progress=(text,pct)=>{$('syncProgressText').textContent=text;$('syncProgressBar').style.width=Math.max(0,Math.min(100,pct))+'%';};
     try{
-      progress('正在檢查雲端資料夾及本機／雲端版本…',5);
+      progress('正在盤點年度資料夾與新 PDF…',5);
       const scanEnvelope=await api('scanNewPdfs',force?{force:true}:{});const scan=scanEnvelope.result||{};if(scan.yearFolderStatus){state.yearFolderStatus=scan.yearFolderStatus;state.yearFolderError='';}state.folderScanStats=scan.folderStats||state.folderScanStats;state.folderScanErrors=scan.folderErrors||[];state.localMeta.lastScanAtTaipei=scan.scannedAtTaipei||scan.serverTimeTaipei||scanEnvelope.timestampTaipei;await dbSet('localMeta',state.localMeta);updateAnnualFolderStatus();
-      if(scan.skippedBySchedule){progress(scan.reason||'尚未到自動檢查日期。',100);toast('今天尚未到每月 10 日自動檢查日期。');return;}
       const folderErrors=scan.folderErrors||[];
       const duplicateYearFolders=scan.yearFolderStatus?.duplicateYearFolders||[];
       const missingYears=scan.yearFolderStatus?.missingYears||[];
       const blocked=scan.canImport===false||scan.scanReady===false||folderErrors.length>0||duplicateYearFolders.length>0;
-      if(blocked){const detail=folderErrors.map(x=>x.folderName+'：'+x.error).join('；');const duplicateNames=duplicateYearFolders.map(x=>x.folderName).join('、');setNotice('backupStatus','部分資料夾無法安全讀取，為避免漏檔或重複計薪，本次暫停匯入。'+(duplicateNames?'重複年度資料夾：'+duplicateNames+'。':'')+(detail?'讀取錯誤：'+detail:'請先排除設定頁顯示的阻擋問題。'),'warn');progress('發現阻擋問題，已暫停解析新檔。',100);toast('資料夾讀取或重複年度問題，請先檢查設定。');return;}
-      if(missingYears.length){setNotice('backupStatus','提醒：缺少年度資料夾 '+missingYears.map(y=>y+'年').join('、')+'。目前已找到且成功讀取的年度仍會正常匯入；缺漏年度建立後再執行掃描即可。','warn');}
-      const duplicates=scan.duplicateGroups||[];const files=scan.newFiles||[];
+      if(blocked){const detail=folderErrors.map(x=>x.folderName+'：'+x.error).join('；');const duplicateNames=duplicateYearFolders.map(x=>x.folderName).join('、');setNotice('backupStatus','部分資料夾無法安全讀取，為避免漏檔或重複計薪，本次暫停匯入。'+(duplicateNames?'重複年度資料夾：'+duplicateNames+'。':'')+(detail?'讀取錯誤：'+detail:'請先排除設定頁顯示的阻擋問題。'),'warn');progress('發現阻擋問題，已暫停匯入。',100);toast('資料夾讀取或重複年度問題，請先檢查設定。');return;}
+      if(missingYears.length){setNotice('backupStatus','提醒：缺少年度資料夾 '+missingYears.map(y=>y+'年').join('、')+'。目前已找到且成功讀取的年度仍可繼續匯入。','warn');}
+      const duplicates=scan.duplicateGroups||[];const newFiles=scan.newFiles||[];const failedFiles=scan.failedFiles||[];
       if(duplicates.length){const names=duplicates.flatMap(g=>(g.files||[]).map(f=>f.fileName)).join('、');setNotice('backupStatus','發現同月份、同類型有多份不同 PDF，為避免重複計薪已暫停該組解析。請檢查：'+names,'warn');}
-      if(!files.length){progress(duplicates.length?'沒有可解析的新 PDF，另有重複檔案待確認。':'檢查完成，沒有新增 PDF。',100);toast('PDF 檢查完成，沒有新增檔案。');return;}
-      progress(`找到 ${files.length} 份新 PDF，準備逐批解析…`,10);
+      const files=[...failedFiles,...newFiles].sort((a,b)=>(Number(b.yearRoc||0)*100+Number(b.month||0))-(Number(a.yearRoc||0)*100+Number(a.month||0))||String(b.documentType||'').localeCompare(String(a.documentType||'')));
+      if(!files.length){progress(duplicates.length?'沒有可解析的新 PDF，另有重複檔案待確認。':'檢查完成：沒有新檔，也沒有待手動重試的失敗紀錄。',100);toast('PDF 檢查完成，沒有待處理檔案。');return;}
+
+      // 批次前先對最新的一份候選 PDF 做唯讀 OCR + 薪津欄位抽樣；失敗或未通過時絕不啟動批次。
+      progress('先抽樣測試一份 PDF 的 OCR 與薪津欄位解析…',12);
+      const sampleEnvelope=await api('pdfDiagnostics',{runOcrSample:true,sampleFileId:files[0].fileId});
+      const sample=sampleEnvelope.result?.ocrSample||{};
+      const samplePassed=sample.ocrTextReadSuccess===true&&sample.parserSuccess===true&&Number(sample.textCharacterCount||0)>=20;
+      if(!samplePassed){
+        const reason=sample.error||sample.parserError||sample.errorCode||sample.parserStatus||'抽樣 OCR 或薪津欄位解析未通過';
+        const message='抽樣測試未成功，已停止批次匯入，沒有批次處理其他 PDF。檔案：'+(sample.fileName||files[0].fileName)+'；原因：'+reason+'。請先下載 PDF 診斷 JSON 確認。';
+        setNotice('backupStatus',message,'warn');progress('抽樣未通過，批次解析未啟動。',100);toast('OCR 抽樣未通過，已安全停止。');return;
+      }
+      const approved=await showModal('OCR 抽樣成功',
+        '抽樣檔案：'+(sample.fileName||files[0].fileName)+'\n辨識文字：'+(sample.textCharacterCount||0)+' 字\n薪津欄位解析：'+(sample.parserStatus==='needs_review'?'完成，部分欄位待核對':(sample.parserStatus==='parsed'?'完成':'已執行'))+'\n\n待匯入新 PDF：'+newFiles.length+' 份\n待重試失敗 PDF：'+failedFiles.length+' 份\n\n是否開始批次處理？失敗紀錄只有在這次手動抽樣通過並確認後才會重試。',
+        '開始批次處理');
+      if(!approved){progress('抽樣通過；你已取消批次匯入，尚未處理其他 PDF。',100);return;}
+
+      progress(`抽樣通過，開始逐批解析 ${files.length} 份新 PDF…`,18);
       for(let start=0;start<files.length;start+=2){
-        const batch=files.slice(start,start+2);progress(`正在解析第 ${start+1}～${start+batch.length} 份／共 ${files.length} 份…`,10+Math.round(start/files.length*65));
-        const envelope=await api('syncPdfsBatch',{fileIds:batch.map(x=>x.fileId),batchSize:2});const result=envelope.result||{};const newDocs=result.newDocuments||[];
-        if(newDocs.length){state.master=state.master||emptyMaster();state.master.documents=mergeDocuments(state.master.documents,newDocs);await saveMaster({dirty:true});progress(`已解析 ${Math.min(start+batch.length,files.length)}／${files.length} 份，正在備份雲端…`,10+Math.round((start+batch.length)/files.length*70));
-          try{await saveCloudBackup('auto_new_pdf_import');}catch(backupError){state.localMeta.dirty=true;await dbSet('localMeta',state.localMeta);throw new Error('PDF 已保存本機，但雲端自動備份失敗，已保留待同步：'+backupError.message);}
+        const batch=files.slice(start,start+2);progress(`正在解析第 ${start+1}～${start+batch.length} 份／共 ${files.length} 份…`,18+Math.round(start/files.length*62));
+        const batchHasFailed=batch.some(x=>x.retryExistingFailed===true);
+        const envelope=await api('syncPdfsBatch',{fileIds:batch.map(x=>x.fileId),batchSize:2,retryFailed:batchHasFailed});const result=envelope.result||{};const newDocs=result.newDocuments||[];
+        if(newDocs.length){state.master=state.master||emptyMaster();state.master.documents=mergeDocuments(state.master.documents,newDocs);await saveMaster({dirty:true});progress(`已解析 ${Math.min(start+batch.length,files.length)}／${files.length} 份，正在備份雲端…`,18+Math.round((start+batch.length)/files.length*66));
+          try{await saveCloudBackup('manual_sample_approved_pdf_import');}catch(backupError){state.localMeta.dirty=true;await dbSet('localMeta',state.localMeta);throw new Error('PDF 已保存本機，但雲端自動備份失敗，已保留待同步：'+backupError.message);}
+        }
+        const conversionErrorCodes=new Set(['DRIVE_V3_PDF_CONVERSION_FAILED','DRIVE_V3_INVALID_CONVERSION_RESULT','OCR_DOCUMENT_READ_FAILED']);
+        const allInBatchFailedAtConversion=newDocs.length===batch.length&&newDocs.length>0&&newDocs.every(d=>d.status==='parse_failed'&&conversionErrorCodes.has(d.errorCode));
+        if(allInBatchFailedAtConversion){
+          const stopMessage='連續發生 PDF 轉換／文件讀取錯誤，已保存本批失敗紀錄並停止後續批次，避免持續產生大量失敗紀錄。請下載診斷 JSON。';
+          setNotice('backupStatus',stopMessage,'warn');progress(stopMessage,100);toast('OCR 連續失敗，批次已自動停止。');return;
         }
       }
-      progress(`完成。本次處理 ${files.length} 份新 PDF。`,100);toast(`新 PDF 解析完成：${files.length} 份。`);renderAll();
+      progress(`完成。本次處理 ${files.length} 份新 PDF。`,100);toast(`新 PDF 匯入完成：${files.length} 份。`);renderAll();
     }catch(err){progress('同步遇到問題：'+err.message,100);setNotice('backupStatus','同步未完全成功：'+err.message,'error');toast('同步失敗，資料仍保留在本機。');console.error(err);}
     finally{state.syncing=false;$('syncNowBtn').disabled=false;renderAll();}
   }
@@ -416,8 +439,8 @@
       const ping=await api('ping',{});state.lastPing=ping.result;state.online=true;
       try{const yrs=await api('listYears',{});state.yearFolders=yrs.result?.years||[];state.yearFolderStatus=yrs.result||null;state.yearFolderError='';}catch(yearError){state.yearFolderError=yearError.message||String(yearError);setNotice('annualFolderStatus','年度資料夾清單讀取失敗：'+state.yearFolderError,'error');}
       progressSettingsMeta();
-      const syncMessage=await autoCloudSync();setNotice('backupStatus',syncMessage,'success');
-      renderAll();await scanAndImportNewPdfs(false);
+      const syncMessage=await autoCloudSync();setNotice('backupStatus',syncMessage+' 開啟程式不會自動執行 PDF OCR；請手動啟動掃描，先通過抽樣再決定是否批次匯入。','success');
+      renderAll();
     }catch(err){state.online=false;setNotice('backupStatus','目前無法確認雲端最新版本；本機資料不會被清除。網路恢復後會重新同步。','warn');console.error(err);}
   }
   function progressSettingsMeta(){const m=state.master?.statistics||{};$('docCountMetric').textContent=fmt(m.documentCount||0);$('reviewCountMetric').textContent=fmt((m.needsReviewCount||0)+(m.failedCount||0));}
@@ -659,9 +682,9 @@
       localDocs.forEach(doc=>{const k=String(doc.status||'unknown');localStatusCounts[k]=(localStatusCounts[k]||0)+1;});
       const report={
         reportType:'honghe-payroll-pdf-diagnostics-client-wrapper',
-        reportVersion:3,
+        reportVersion:4,
         createdAtTaipei:new Intl.DateTimeFormat('sv-SE',{timeZone:TIME_ZONE,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(new Date()),
-        frontendVersion:'1.7.0',
+        frontendVersion:'1.8.0',
         appName:APP_NAME,
         client:{
           timezone:TIME_ZONE,
