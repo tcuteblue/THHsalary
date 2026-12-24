@@ -173,11 +173,12 @@
     .month-tile .mamount,.month-tile .mstatus{display:none!important}
     @media(max-width:380px){.month-grid{gap:6px!important}.month-tile{min-height:54px!important;padding:6px 2px!important}.month-tile .mnum{font-size:16px!important}}
 
-    /* v1.10.0：後端 PDF 排程佇列與97～115年度範圍 */
-    .overview-top{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 12px}
+    /* v1.11.0：年度統計卡片放大、月明細零元項目摺疊 */
+    .overview-top{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0 12px}
     .overview-top .metric{padding:11px 9px;border-radius:15px;min-width:0}
     .overview-top .metric .label{font-size:11px;margin-bottom:5px}
-    .overview-top .metric .value{font-size:clamp(15px,4vw,20px);white-space:nowrap;letter-spacing:-.04em}
+    .overview-top .metric .value{font-size:clamp(19px,5.4vw,25px);white-space:nowrap;letter-spacing:-.04em}
+    .overview-top .annual-net-wide{grid-column:1/-1}.overview-top .annual-net-wide .metric{padding:15px 16px;background:linear-gradient(145deg,#eff8ff,#fff);border-color:#cfe2f7}.overview-top .annual-net-wide .metric .value{font-size:clamp(27px,7vw,36px);color:var(--green)}
     .wheel-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center;margin:8px 0 12px}
     .wheel-box{min-width:0}.wheel-caption{font-size:11px;color:var(--muted);font-weight:800;margin:0 0 5px 3px}
     .wheel-box .year-wheel{width:100%;min-width:0;flex-basis:auto;height:108px;margin:0}
@@ -186,6 +187,7 @@
     .month-wheel-item{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;width:100%;height:36px;min-height:36px;padding:0 5px;border:0;background:transparent;color:#8b9db6;font-size:14px;font-weight:700;opacity:.48;scroll-snap-align:center;white-space:nowrap}
     .month-wheel-item.centered{color:#174f96;font-size:23px;font-weight:950;opacity:1}
     .overview-detail-group{margin-top:12px}.overview-detail-group .card{margin-bottom:10px}.overview-detail-group .rowline{font-size:13px}.overview-detail-group .amount{min-width:105px;text-align:right}.overview-detail-group .group-total{font-size:16px;font-weight:900;padding-top:12px}
+    .zero-items-fold{margin-top:9px;padding:9px 11px;border-radius:12px;background:#f7f9fc;border:1px solid var(--border)}.zero-items-fold>summary{font-size:11px;font-weight:750;color:#65748b;cursor:pointer;list-style:none}.zero-items-fold>summary::-webkit-details-marker{display:none}.zero-items-fold[open]>summary{color:var(--blue)}.zero-items-fold .rowline{font-size:12px}
     .overview-detail-group .net-card{background:linear-gradient(145deg,#eff8ff,#fff);border-color:#cfe2f7}.overview-detail-group .net-card .net-value{font-size:clamp(27px,7vw,36px);font-weight:950;color:var(--green);text-align:right;font-variant-numeric:tabular-nums}
     .setting-fold{padding:0;overflow:hidden}.setting-fold>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px;cursor:pointer;font-size:15px;font-weight:900;color:#234a7a}.setting-fold>summary::-webkit-details-marker{display:none}.setting-fold>summary:after{content:'＋';font-size:18px;color:var(--blue)}.setting-fold[open]>summary:after{content:'－'}.setting-fold-body{padding:0 14px 14px}.setting-fold-body>.card{box-shadow:none;margin:0;padding:0;border:0}
     .trend-chart{width:100%;height:auto;display:block;overflow:visible}.trend-wrap{padding:8px 2px 0}.trend-labels{display:flex;justify-content:space-between;color:var(--muted);font-size:10px;margin-top:3px}
@@ -257,7 +259,7 @@
         <div class="notice" id="backupStatus" style="margin-bottom:10px">雲端與本機同步狀態尚未確認。</div>
         <div class="rowline"><span class="name">最後同步時間</span><span class="amount" id="lastSyncText">尚無紀錄</span></div>
       </div></div></details>
-      <div class="footer-note">前端版本 1.10.0 ・ 宏和薪津表</div>
+      <div class="footer-note">前端版本 1.11.0 ・ 宏和薪津表</div>
     </section>
     <section class="page" id="page-detail">
       <div class="detail-head"><button class="backbtn" id="detailBackBtn" aria-label="返回薪津總覽">‹</button><div><h2 id="detailTitle">月份明細</h2><div class="small" id="detailSub"></div></div></div>
@@ -599,7 +601,7 @@
     state.selectedMonth=Math.max(1,Math.min(12,Number(state.selectedMonth)||12));
     renderYearWheel('overviewYearWheel',y);renderMonthWheel('overviewMonthWheel',state.selectedMonth);
     const annual=getYearSummary(y)||{};
-    $('overviewAnnualCards').innerHTML=metric('年度總收入',annual.grossSubtotal,'blue')+metric('年度總扣除',annual.deductionSubtotal,'gold')+metric('年度實領',annual.netPay,'green');
+    $('overviewAnnualCards').innerHTML=metric('年度總收入',annual.grossSubtotal,'blue')+metric('年度總扣除',annual.deductionSubtotal,'gold')+`<div class="annual-net-wide">${metric('年度實領',annual.netPay,'green')}</div>`;
     const monthTiles=Array.from({length:12},(_,i)=>i+1).map(m=>`<button class="month-tile ${m===state.selectedMonth?'selected':''}" data-open-month="${y}|${m}" aria-label="民國 ${y} 年 ${m} 月"><div class="mnum">${m} 月</div></button>`).join('');
     const selected=getMonthSummary(y,state.selectedMonth);
     $('overviewContent').innerHTML=`<div class="section-head" style="margin-top:5px"><h2>月份快速選擇</h2><span class="badge blue">${rows.length} 個月份有資料</span></div><div class="month-grid" id="overviewMonthGrid">${monthTiles}</div><div id="overviewInlineDetail">${renderOverviewMonthCards(y,state.selectedMonth,selected)}</div>`;
@@ -620,7 +622,12 @@
     const income=fields.flatMap(f=>incomeGroups.flatMap(g=>g.items.filter(([k])=>f[g.path]?.values?.[k]!==undefined&&f[g.path]?.values?.[k]!==null).map(([k,label])=>({label,value:Number(f[g.path].values[k])||0}))));
     const deductions=fields.flatMap(f=>GROUPS.slice(2).filter(g=>g.path!=='advances').flatMap(g=>g.items.filter(([k])=>f[g.path]?.values?.[k]!==undefined&&f[g.path]?.values?.[k]!==null).map(([k,label])=>({label,value:Number(f[g.path].values[k])||0}))));
     const lines=arr=>arr.map(x=>`<div class="rowline"><span class="name">${esc(x.label)}</span><span class="amount">${money(x.value)}</span></div>`).join('')||'<div class="small">沒有可顯示的項目。</div>';
-    return `<div class="section-head"><h2>民國 ${y} 年 ${m} 月明細</h2><span class="badge">${docs.length} 份 PDF</span></div><div class="overview-detail-group"><div class="card"><h2 class="card-title">收入</h2>${lines(income)}<div class="rowline group-total"><span>收入合計</span><span class="amount">${money(summary.grossSubtotal)}</span></div></div><div class="card"><h2 class="card-title">扣除</h2>${lines(deductions)}<div class="rowline group-total"><span>扣除合計</span><span class="amount">${money(summary.deductionSubtotal)}</span></div></div><div class="card net-card"><h2 class="card-title">實領</h2><div class="net-value">${money(summary.netPay)}</div><div class="small" style="text-align:right">當月實際薪津入帳</div></div></div><button class="btn secondary full" data-open-month="${y}|${m}" data-full-detail="true">查看各份 PDF 完整明細</button>`;
+    const detailGroup=(title,arr,totalLabel,total)=>{
+      const visible=arr.filter(x=>Number(x.value)!==0);
+      const zero=arr.filter(x=>Number(x.value)===0);
+      return `<div class="card"><h2 class="card-title">${title}</h2>${lines(visible)}${zero.length?`<details class="zero-items-fold"><summary>其他項目（${zero.length} 項，金額 0 元）</summary><div style="margin-top:8px">${lines(zero)}</div></details>`:''}<div class="rowline group-total"><span>${totalLabel}</span><span class="amount">${money(total)}</span></div></div>`;
+    };
+    return `<div class="section-head"><h2>民國 ${y} 年 ${m} 月明細</h2><span class="badge">${docs.length} 份 PDF</span></div><div class="overview-detail-group">${detailGroup('收入',income,'收入合計',summary.grossSubtotal)}${detailGroup('扣除',deductions,'扣除合計',summary.deductionSubtotal)}<div class="card net-card"><h2 class="card-title">實領</h2><div class="net-value">${money(summary.netPay)}</div><div class="small" style="text-align:right">當月實際薪津入帳</div></div></div><button class="btn secondary full" data-open-month="${y}|${m}" data-full-detail="true">查看各份 PDF 完整明細</button>`;
   }
   function renderBarRows(rows,prop,kind=''){const max=Math.max(1,...rows.map(r=>Number(r[prop]||0)));return `<div class="barlist">${rows.map(r=>`<div class="barrow"><span>${r.month} 月</span><div class="bartrack"><div class="barfill ${kind==='exempt'?'exempt':''}" style="width:${Math.max(0,Number(r[prop]||0))/max*100}%"></div></div><span class="barval">${isNum(r[prop])?fmt(r[prop]):'—'}</span></div>`).join('')}</div>`;}
   function renderNetTrend(rows){
@@ -768,7 +775,7 @@
         reportType:'honghe-payroll-pdf-diagnostics-client-wrapper',
         reportVersion:5,
         createdAtTaipei:new Intl.DateTimeFormat('sv-SE',{timeZone:TIME_ZONE,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(new Date()),
-        frontendVersion:'1.10.0',
+        frontendVersion:'1.11.0',
         appName:APP_NAME,
         client:{
           timezone:TIME_ZONE,
