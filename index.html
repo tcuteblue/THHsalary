@@ -175,10 +175,10 @@
 
     /* v1.11.0：年度統計卡片放大、月明細零元項目摺疊 */
     .overview-top{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0 12px}
-    .overview-top .metric{padding:11px 9px;border-radius:15px;min-width:0}
-    .overview-top .metric .label{font-size:11px;margin-bottom:5px}
-    .overview-top .metric .value{font-size:clamp(19px,5.4vw,25px);white-space:nowrap;letter-spacing:-.04em}
-    .overview-top .annual-net-wide{grid-column:1/-1}.overview-top .annual-net-wide .metric{padding:15px 16px;background:linear-gradient(145deg,#eff8ff,#fff);border-color:#cfe2f7}.overview-top .annual-net-wide .metric .value{font-size:clamp(27px,7vw,36px);color:var(--green)}
+    .overview-top .metric{padding:11px 9px;border-radius:15px;min-width:0;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
+    .overview-top .metric .label{font-size:14px;font-weight:850;margin-bottom:6px;text-align:center;width:100%}
+    .overview-top .metric .value{font-size:clamp(19px,5.4vw,25px);white-space:nowrap;letter-spacing:-.04em;text-align:center;width:100%}
+    .overview-top .annual-net-wide{grid-column:1/-1}.overview-top .annual-net-wide .metric{padding:11px 16px;background:linear-gradient(145deg,#e6f3ff,#f7fbff);border-color:#b9d8f5;min-height:0;gap:0}.overview-top .annual-net-wide .metric .label{color:#315b82}.overview-top .annual-net-wide .metric .value{font-size:clamp(27px,7vw,36px);color:#087b60}
     .wheel-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center;margin:8px 0 12px}
     .wheel-box{min-width:0}.wheel-caption{font-size:11px;color:var(--muted);font-weight:800;margin:0 0 5px 3px}
     .wheel-box .year-wheel{width:100%;min-width:0;flex-basis:auto;height:108px;margin:0}
@@ -191,7 +191,7 @@
     .overview-detail-group .net-card{background:linear-gradient(145deg,#eff8ff,#fff);border-color:#cfe2f7}.overview-detail-group .net-card .net-value{font-size:clamp(27px,7vw,36px);font-weight:950;color:var(--green);text-align:right;font-variant-numeric:tabular-nums}
     .setting-fold{padding:0;overflow:hidden}.setting-fold>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px;cursor:pointer;font-size:15px;font-weight:900;color:#234a7a}.setting-fold>summary::-webkit-details-marker{display:none}.setting-fold>summary:after{content:'＋';font-size:18px;color:var(--blue)}.setting-fold[open]>summary:after{content:'－'}.setting-fold-body{padding:0 14px 14px}.setting-fold-body>.card{box-shadow:none;margin:0;padding:0;border:0}
     .trend-chart{width:100%;height:auto;display:block;overflow:visible}.trend-wrap{padding:8px 2px 0}.trend-labels{display:flex;justify-content:space-between;color:var(--muted);font-size:10px;margin-top:3px}
-    @media(max-width:360px){.overview-top{gap:5px}.overview-top .metric{padding:9px 6px}.overview-top .metric .label{font-size:10px}.overview-top .metric .value{font-size:14px}}
+    @media(max-width:360px){.overview-top{gap:5px}.overview-top .metric{padding:9px 6px}.overview-top .metric .label{font-size:12px}.overview-top .metric .value{font-size:14px}}
   </style>
 </head>
 <body>
@@ -233,8 +233,9 @@
         <summary>PDF 診斷報告</summary><div class="setting-fold-body"><div class="card">
         <div class="section-head" style="margin:0 0 8px"><h2>PDF 診斷報告</h2><span class="badge warn">唯讀檢查</span></div>
         <p class="card-sub">盤點民國97年起各年度資料夾、PDF 數量與檔案類型，對照既有解析紀錄。此處可選擇額外執行 OCR 診斷測試；每次批次解析不再強制抽樣。</p>
-        <button class="btn full" id="downloadPdfDiagnosticsBtn">產生並下載 PDF 診斷 JSON</button>
-        <div class="small" id="pdfDiagnosticsStatus" style="margin-top:9px">報告不包含薪資金額或完整 OCR 文字。下載後可直接傳給 ChatGPT 檢查。</div>
+        <button class="btn full" id="downloadPdfDiagnosticsBtn">匯出完整系統診斷檔</button>
+        <div style="margin-top:10px"><label class="small" for="deepDiagnosticSelect">單份 PDF 深度診斷（包含原始 OCR 文字及辨識金額）</label><select id="deepDiagnosticSelect" class="input" style="width:100%;margin-top:5px"><option value="">請選擇要分析的 PDF</option></select><button class="btn secondary full" id="downloadDeepDiagnosticBtn" style="margin-top:8px">匯出單份 PDF 深度診斷</button></div>
+        <div class="small" id="pdfDiagnosticsStatus" style="margin-top:9px">完整系統診斷會包含辨識欄位及錯誤紀錄；單份深度診斷另包含完整 OCR 文字。檔案可能含個人薪資資料，請只傳給可信任對象。</div>
       </div></div></details>
       <div class="card">
         <h2 class="card-title">PDF 核對與處理</h2>
@@ -566,7 +567,7 @@
     if(!year||year===Number(state.selectedYear))return;
     state.selectedYear=year;
     state.selectedMonth=null;
-    if(id==='overviewYearWheel')renderOverview();
+    if(id==='overviewYearWheel'){renderOverview();scrollToOverviewDetail();}
     else if(id==='statsYearWheel')renderStats();
   }
   function scheduleYearWheelSettle(el){
@@ -606,6 +607,7 @@
     const selected=getMonthSummary(y,state.selectedMonth);
     $('overviewContent').innerHTML=`<div class="section-head" style="margin-top:5px"><h2>月份快速選擇</h2><span class="badge blue">${rows.length} 個月份有資料</span></div><div class="month-grid" id="overviewMonthGrid">${monthTiles}</div><div id="overviewInlineDetail">${renderOverviewMonthCards(y,state.selectedMonth,selected)}</div>`;
   }
+  function scrollToOverviewDetail(){requestAnimationFrame(()=>requestAnimationFrame(()=>{const target=$('overviewInlineDetail');if(target&&state.page==='overview')target.scrollIntoView({behavior:'smooth',block:'start'});}));}
   function renderMonthWheel(id,preferred){
     const el=$(id);if(!el)return;const m=Math.max(1,Math.min(12,Number(preferred)||1));
     el.innerHTML=Array.from({length:12},(_,i)=>i+1).map(v=>`<button type="button" class="month-wheel-item ${v===m?'centered':''}" data-wheel-month="${v}" aria-current="${v===m?'true':'false'}">${v}月</button>`).join('');
@@ -613,7 +615,7 @@
   }
   function getCenteredMonthItem(el){const r=el.getBoundingClientRect(),c=r.top+r.height/2;let best=null,dmin=Infinity;el.querySelectorAll('[data-wheel-month]').forEach(it=>{const q=it.getBoundingClientRect(),d=Math.abs(q.top+q.height/2-c);if(d<dmin){best=it;dmin=d;}});return best;}
   function updateMonthWheelCenter(el){const item=getCenteredMonthItem(el);if(!item)return;el.querySelectorAll('[data-wheel-month]').forEach(x=>{const on=x===item;x.classList.toggle('centered',on);x.setAttribute('aria-current',on?'true':'false');});}
-  function settleMonthWheel(el){const item=getCenteredMonthItem(el);if(!item)return;const m=Number(item.dataset.wheelMonth),idx=m-1;if(Math.abs(el.scrollTop-idx*36)>1.5){el.scrollTo({top:idx*36,behavior:'smooth'});return;}if(m===Number(state.selectedMonth))return;state.selectedMonth=m;renderOverview();}
+  function settleMonthWheel(el){const item=getCenteredMonthItem(el);if(!item)return;const m=Number(item.dataset.wheelMonth),idx=m-1;if(Math.abs(el.scrollTop-idx*36)>1.5){el.scrollTo({top:idx*36,behavior:'smooth'});return;}if(m===Number(state.selectedMonth))return;state.selectedMonth=m;renderOverview();scrollToOverviewDetail();}
   function bindMonthWheel(){const el=$('overviewMonthWheel');if(!el)return;let timer;el.addEventListener('scroll',()=>{updateMonthWheelCenter(el);clearTimeout(timer);timer=setTimeout(()=>settleMonthWheel(el),170);},{passive:true});el.addEventListener('click',e=>{const it=e.target.closest('[data-wheel-month]');if(it)el.scrollTo({top:(Number(it.dataset.wheelMonth)-1)*36,behavior:'smooth'});});}
   function renderOverviewMonthCards(y,m,summary){
     if(!summary)return `<div class="empty overview-detail-group"><div class="symbol">📂</div>民國 ${y} 年 ${m} 月尚無薪津紀錄。</div>`;
@@ -747,7 +749,7 @@
     if(settingEl)setNotice('annualFolderStatus',message,kind);
     if(warningEl){if(warning){warningEl.hidden=false;setNotice('yearFolderWarning',warning,'warn');}else{warningEl.hidden=true;}}
   }
-  function renderSettings(){progressSettingsMeta();$('lastSyncText').textContent=formatTaipei(state.localMeta.lastCloudSyncAtTaipei);updateAnnualFolderStatus();renderPdfReview();}
+  function renderSettings(){progressSettingsMeta();$('lastSyncText').textContent=formatTaipei(state.localMeta.lastCloudSyncAtTaipei);updateAnnualFolderStatus();renderPdfReview();refreshDeepDiagnosticOptions();}
   function renderAll(){renderOverview();renderStats();renderSettings();}
   function applyPage(page){state.page=page;document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+page));const navPage=page==='detail'?'overview':page;document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.page===navPage));if(page==='overview')renderOverview();if(page==='stats')renderStats();if(page==='settings')renderSettings();window.scrollTo({top:0,behavior:'smooth'});}
   function go(page){if(!page||page===state.page)return;try{history.pushState({payrollApp:true,page},'','#'+page);}catch(e){}state.pageStack.push(page);applyPage(page);}
@@ -760,55 +762,75 @@
   async function openPdf(fileId){const win=window.open('about:blank','_blank');try{const result=await api('getPdfLink',{fileId});const url=result.result?.webViewLink;if(url){if(win)win.location.href=url;else toast('瀏覽器封鎖彈出視窗，請允許後再試。');}else{if(win)win.close();toast('GAS 未回傳 PDF 連結。');}}catch(e){if(win)win.close();toast('無法取得 PDF 連結：'+e.message);}}
   async function retryPdf(fileId){try{const r=await api('retryFailedPdf',{fileId});const doc=r.result?.document;if(!doc)throw new Error('GAS 未回傳解析結果。');state.master.documents=mergeDocuments(state.master.documents,[doc]);await saveMaster({dirty:true});await saveCloudBackup('retry_pdf');toast('重試解析完成，資料已備份。');}catch(e){toast('重試失敗：'+e.message);}}
 
+  function diagnosticSafeDocument(doc,includeRawText=false){
+    const d=doc||{};
+    return {
+      documentKey:d.documentKey||null,
+      source:d.source||null,
+      yearRoc:d.yearRoc??null,yearAD:d.yearAD??null,month:d.month??null,documentType:d.documentType||null,
+      status:d.status||'unknown',parsedAtTaipei:d.parsedAtTaipei||null,
+      autoRetryCount:Number(d.autoRetryCount||0),warnings:Array.isArray(d.warnings)?d.warnings:[],
+      fields:d.fields||null,audit:d.audit||null,sourceDetails:d.sourceDetails||null,
+      rawTextLength:String(d.rawText||'').length,
+      rawTextIncluded:!!(includeRawText&&d.rawText),
+      ...(includeRawText?{rawText:String(d.rawText||'')}:{}),
+      diagnosticNote:includeRawText&&!d.rawText?'此筆紀錄沒有保存原始 OCR 文字，無法從既有資料還原。':null
+    };
+  }
+  function refreshDeepDiagnosticOptions(){
+    const sel=$('deepDiagnosticSelect');if(!sel)return;
+    const current=sel.value;
+    const docs=(state.master?.documents||[]).slice().sort((a,b)=>(Number(b.yearRoc||0)*100+Number(b.month||0))-(Number(a.yearRoc||0)*100+Number(a.month||0))||String(a.documentType||'').localeCompare(String(b.documentType||'')));
+    sel.innerHTML='<option value="">請選擇要分析的 PDF</option>'+docs.map(d=>`<option value="${esc(d.source?.fileId||'')}">${esc(`民國 ${d.yearRoc||'?'} 年 ${d.month||'?'} 月｜${d.documentType||''}｜${d.source?.fileName||'未命名檔案'}｜${d.status||'unknown'}`)}</option>`).join('');
+    if(current&&docs.some(d=>d.source?.fileId===current))sel.value=current;
+  }
   async function downloadPdfDiagnostics(){
-    const btn=$('downloadPdfDiagnosticsBtn');
-    const status=$('pdfDiagnosticsStatus');
+    const btn=$('downloadPdfDiagnosticsBtn'),status=$('pdfDiagnosticsStatus');
     if(btn)btn.disabled=true;
-    if(status)status.textContent='正在盤點所有年度資料夾、比對 PDF 紀錄，並抽樣執行一次 OCR……';
+    if(status)status.textContent='正在盤點年度資料夾、雲端主 JSON、排程佇列及所有 PDF 辨識紀錄……';
     try{
-      const envelope=await api('pdfDiagnostics',{runOcrSample:true});
+      // 完整系統報告不主動執行 OCR，避免匯出診斷時額外建立轉換文件或消耗處理額度。
+      const envelope=await api('pdfDiagnostics',{runOcrSample:false});
       const server=envelope.result||{};
       const localDocs=state.master?.documents||[];
-      const localStatusCounts={};
-      localDocs.forEach(doc=>{const k=String(doc.status||'unknown');localStatusCounts[k]=(localStatusCounts[k]||0)+1;});
+      const localStatusCounts={};localDocs.forEach(doc=>{const k=String(doc.status||'unknown');localStatusCounts[k]=(localStatusCounts[k]||0)+1;});
       const report={
-        reportType:'honghe-payroll-pdf-diagnostics-client-wrapper',
-        reportVersion:5,
+        reportType:'honghe-payroll-comprehensive-diagnostics',reportVersion:6,
         createdAtTaipei:new Intl.DateTimeFormat('sv-SE',{timeZone:TIME_ZONE,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(new Date()),
-        frontendVersion:'1.11.0',
-        appName:APP_NAME,
-        client:{
-          timezone:TIME_ZONE,
-          online:navigator.onLine,
-          localDocumentCount:localDocs.length,
-          localStatusCounts:localStatusCounts,
-          localVersion:Number(state.localMeta.localVersion||0),
-          syncedLocalVersion:Number(state.localMeta.syncedLocalVersion||0),
-          cloudRevision:Number(state.localMeta.cloudRevision||0),
-          lastCloudSyncAtTaipei:state.localMeta.lastCloudSyncAtTaipei||null,
-          lastScanAtTaipei:state.localMeta.lastScanAtTaipei||null,
-          lastObservedFolderScanStats:state.folderScanStats||[],
-          lastObservedFolderScanErrors:state.folderScanErrors||[],
-          lastObservedYearFolderStatus:state.yearFolderStatus||null,
-          lastKnownGasVersion:state.lastPing?.version||null,
-          indexedDbName:DB_NAME
-        },
-        server:server
+        frontendVersion:'1.12.0',appName:APP_NAME,
+        client:{timezone:TIME_ZONE,online:navigator.onLine,userAgent:navigator.userAgent||'',language:navigator.language||'',platform:navigator.platform||'',screen:{width:screen.width||null,height:screen.height||null,devicePixelRatio:window.devicePixelRatio||1},
+          localDocumentCount:localDocs.length,localStatusCounts,localVersion:Number(state.localMeta.localVersion||0),syncedLocalVersion:Number(state.localMeta.syncedLocalVersion||0),cloudRevision:Number(state.localMeta.cloudRevision||0),
+          lastCloudSyncAtTaipei:state.localMeta.lastCloudSyncAtTaipei||null,lastScanAtTaipei:state.localMeta.lastScanAtTaipei||null,
+          lastObservedFolderScanStats:state.folderScanStats||[],lastObservedFolderScanErrors:state.folderScanErrors||[],lastObservedYearFolderStatus:state.yearFolderStatus||null,
+          lastKnownGasVersion:state.lastPing?.version||null,indexedDbName:DB_NAME,page:state.page||null},
+        server,
+        localDocuments:localDocs.map(d=>diagnosticSafeDocument(d,false)),
+        privacy:{containsSalaryAmounts:true,containsRawOcrText:false,containsApiKeys:false,containsPasswords:false,containsAccessTokens:false,
+          note:'包含解析欄位與薪資金額，但不包含完整 OCR 原文或帳號憑證。'}
       };
-      const blob=new Blob([JSON.stringify(report,null,2)],{type:'application/json;charset=utf-8'});
-      const url=URL.createObjectURL(blob);
-      const a=document.createElement('a');
-      a.href=url;
-      a.download=`宏和薪津表_PDF診斷報告_${taipeiParts().date}.json`;
-      document.body.appendChild(a);a.click();a.remove();
-      setTimeout(()=>URL.revokeObjectURL(url),1500);
-      if(status)status.textContent='診斷報告已下載。請直接將 JSON 檔傳給 ChatGPT；報告不含薪資金額及完整 OCR 文字。';
-      toast('PDF 診斷 JSON 已下載。');
-    }catch(err){
-      if(status)status.textContent='診斷失敗：'+(err.message||String(err));
-      toast('無法產生 PDF 診斷報告。');
-      console.error(err);
-    }finally{if(btn)btn.disabled=false;}
+      const blob=new Blob([JSON.stringify(report,null,2)],{type:'application/json;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+      a.href=url;a.download=`宏和薪津表_完整系統診斷_${taipeiParts().date}.json`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
+      if(status)status.textContent='完整系統診斷檔已下載。若問題與某份 PDF 的文字辨識有關，請再匯出該份 PDF 深度診斷。';toast('完整系統診斷檔已下載。');
+    }catch(err){if(status)status.textContent='診斷失敗：'+(err.message||String(err));toast('無法產生完整診斷檔。');console.error(err);}
+    finally{if(btn)btn.disabled=false;}
+  }
+  async function downloadDeepPdfDiagnostic(){
+    const btn=$('downloadDeepDiagnosticBtn'),status=$('pdfDiagnosticsStatus'),fileId=$('deepDiagnosticSelect')?.value;
+    if(!fileId){toast('請先選擇一份 PDF。');return;}
+    const doc=(state.master?.documents||[]).find(d=>d.source?.fileId===fileId);
+    if(!doc){toast('找不到這份 PDF 的本機解析紀錄，請先同步資料。');return;}
+    if(btn)btn.disabled=true;
+    try{
+      const report={reportType:'honghe-payroll-single-pdf-deep-diagnostics',reportVersion:2,createdAtTaipei:new Intl.DateTimeFormat('sv-SE',{timeZone:TIME_ZONE,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(new Date()),frontendVersion:'1.12.0',appName:APP_NAME,
+        environment:{timezone:TIME_ZONE,online:navigator.onLine,userAgent:navigator.userAgent||'',gasVersion:state.lastPing?.version||null},
+        document:diagnosticSafeDocument(doc,true),
+        privacy:{containsSalaryAmounts:true,containsRawOcrText:!!doc.rawText,containsApiKeys:false,containsPasswords:false,containsAccessTokens:false,note:'此檔案可能包含完整薪資金額及 OCR 文字，請妥善保管。'}};
+      const blob=new Blob([JSON.stringify(report,null,2)],{type:'application/json;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+      a.href=url;a.download=`宏和薪津表_PDF深度診斷_${String(doc.yearRoc||'').padStart(3,'0')}${String(doc.month||'').padStart(2,'0')}_${doc.documentType||'PDF'}.json`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
+      if(status)status.textContent=doc.rawText?'單份 PDF 深度診斷已下載，包含原始 OCR 文字、辨識欄位、計算檢查及警告。':'深度診斷已下載，但此筆紀錄沒有原始 OCR 文字；如需重新 OCR，請先確認原始 PDF 可讀取後再另行處理。';
+      toast('單份 PDF 深度診斷已下載。');
+    }catch(err){if(status)status.textContent='深度診斷匯出失敗：'+(err.message||String(err));toast('無法匯出單份 PDF 診斷。');}
+    finally{if(btn)btn.disabled=false;}
   }
 
   function isAppInstalled(){return !!(window.matchMedia?.('(display-mode: standalone)').matches||navigator.standalone===true);}
@@ -820,14 +842,14 @@
     document.body.addEventListener('click',e=>{
       const reviewFilter=e.target.closest('[data-review-filter]');if(reviewFilter){state.pdfReviewFilter=reviewFilter.dataset.reviewFilter;renderPdfReview();return;}
       const goBtn=e.target.closest('[data-go]');if(goBtn){go(goBtn.dataset.go);return;}
-      const monthBtn=e.target.closest('[data-open-month]');if(monthBtn){const [y,m]=monthBtn.dataset.openMonth.split('|').map(Number);state.selectedYear=y;state.selectedMonth=m;if(monthBtn.hasAttribute('data-full-detail')){renderMonthDetail(y,m);go('detail');}else if(state.page==='overview'){renderOverview();}else{renderMonthDetail(y,m);go('detail');}return;}
+      const monthBtn=e.target.closest('[data-open-month]');if(monthBtn){const [y,m]=monthBtn.dataset.openMonth.split('|').map(Number);state.selectedYear=y;state.selectedMonth=m;if(monthBtn.hasAttribute('data-full-detail')){renderMonthDetail(y,m);go('detail');}else if(state.page==='overview'){renderOverview();scrollToOverviewDetail();}else{renderMonthDetail(y,m);go('detail');}return;}
       const pdfBtn=e.target.closest('[data-pdf-link]');if(pdfBtn){openPdf(pdfBtn.dataset.pdfLink);return;}
       const retryBtn=e.target.closest('[data-retry]');if(retryBtn){retryPdf(retryBtn.dataset.retry);return;}
     });
     $('detailBackBtn').addEventListener('click',navigateBack);
     $('modalCancel').addEventListener('click',()=>closeModal(false));$('modalConfirm').addEventListener('click',()=>closeModal(true));$('modalOverlay').addEventListener('click',e=>{if(e.target===$('modalOverlay'))closeModal(false);});
     $('syncNowBtn').addEventListener('click',async()=>{if(state.pdfQueue?.status==='paused'){await resumeBackendPdfQueue();return;}try{await autoCloudSync();}catch(e){setNotice('backupStatus','版本同步失敗：'+e.message,'error');}await scanAndImportNewPdfs(true);});
-    $('cloudBackupBtn').addEventListener('click',cloudManualBackup);$('cloudRestoreBtn').addEventListener('click',cloudManualRestore);$('localBackupBtn').addEventListener('click',downloadJson);$('localRestoreBtn').addEventListener('click',()=>$('restoreFileInput').click());$('downloadPdfDiagnosticsBtn').addEventListener('click',downloadPdfDiagnostics);
+    $('cloudBackupBtn').addEventListener('click',cloudManualBackup);$('cloudRestoreBtn').addEventListener('click',cloudManualRestore);$('localBackupBtn').addEventListener('click',downloadJson);$('localRestoreBtn').addEventListener('click',()=>$('restoreFileInput').click());$('downloadPdfDiagnosticsBtn').addEventListener('click',downloadPdfDiagnostics);$('downloadDeepDiagnosticBtn').addEventListener('click',downloadDeepPdfDiagnostic);
     $('restoreFileInput').addEventListener('change',async e=>{const f=e.target.files?.[0];if(f)await localRestore(f);e.target.value='';});
     $('installAppBtn').addEventListener('click',async()=>{if(state.installPrompt){state.installPrompt.prompt();const choice=await state.installPrompt.userChoice;state.installPrompt=null;if(choice?.outcome==='accepted'){toast('已送出安裝要求；完成安裝後入口會自動隱藏。');}else toast('已取消安裝。');return;}const ua=navigator.userAgent||'';const isIOS=/iPhone|iPad|iPod/i.test(ua);await showModal('加入主畫面',isIOS?'請使用 Safari 開啟本程式，點擊底部「分享」圖示，再選擇「加入主畫面」。':'目前瀏覽器沒有提供直接安裝提示。請從瀏覽器選單尋找「安裝應用程式」或「新增至主畫面」。','知道了');});
     window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();state.installPrompt=e;if(!isAppInstalled())$('installHomeCard').hidden=false;});
